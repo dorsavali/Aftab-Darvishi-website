@@ -4,7 +4,7 @@ This project uses the official Payload Cloudflare template. The public site and 
 
 For local development, use the Node.js version in `.node-version`, run `pnpm install`, copy `.env.example` to `.env`, set a locally generated `PAYLOAD_SECRET`, and run `pnpm dev`. Open `http://localhost:3000/admin` to set up a local admin.
 
-For the Cloudflare deployment, create the D1 database and R2 bucket named in `wrangler.jsonc`, replace the D1 placeholder with its database ID, and set `PAYLOAD_SECRET` as a Worker secret. The template's deploy script applies the database migrations and deploys the app. Configure Workers Builds to use `pnpm run deploy` after connecting this repository.
+For the Cloudflare deployment, use the D1 database configured in `wrangler.jsonc`, create the R2 bucket named there, and set `PAYLOAD_SECRET` as a Worker secret. The template's deploy script applies the database migrations and deploys the app. Configure Workers Builds to use `pnpm run deploy` after connecting this repository.
 
 ## Upstream Payload Cloudflare Template
 

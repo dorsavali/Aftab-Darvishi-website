@@ -19,7 +19,7 @@
   "d1_databases": [
     {
       "binding": "D1",
-      "database_id": "DATABASE_ID",
+      "database_id": "47472e86-be51-49aa-818c-a1d38a91147c",
       "database_name": "aftab-darvishi-dev",
       "remote": true,
     },
