@@ -1,0 +1,21 @@
+@theme {
+  --color-white: #FEFEFE;
+  --color-menu: #2A173D;
+  --color-primary-accent: #2A173D;
+  --color-light-accent: #A466E1;
+  --color-secondary-accent: #FEC75B;
+  --color-black: #060606;
+
+  --spacing-page-mobile: 1.5rem;
+  --spacing-page-desktop: 4rem;
+  --spacing-grid-row: 5.5rem;
+}
+
+@theme inline {
+  --font-body: var(--font-inclusive-sans), sans-serif;
+  --font-heading: var(--font-literata), Georgia, serif;
+}
+
+@utility site-grid {
+  @apply grid grid-cols-3 gap-4 lg:grid-cols-12 lg:gap-6;
+}

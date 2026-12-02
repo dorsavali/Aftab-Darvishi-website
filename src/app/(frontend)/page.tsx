@@ -1,59 +1,77 @@
-import { headers as getHeaders } from 'next/headers.js'
-import Image from 'next/image'
 import { getPayload } from 'payload'
-import React from 'react'
-import { fileURLToPath } from 'url'
 
+import { AudioCardControls } from '@/components/home/AudioCardControls'
+import { HeroVideo } from '@/components/home/HeroVideo'
+import { HomeAudio } from '@/components/home/HomeAudio'
+import { HomeSoundCloud } from '@/components/home/HomeSoundCloud'
+import { ScrollCue } from '@/components/home/ScrollCue'
+import { PageContainer } from '@/components/layout/PageContainer'
+import { SiteMenu } from '@/components/layout/SiteMenu'
+import { isDirectAudioUrl, isSoundCloudTrack, parseTrackUrl } from '@/lib/track-url'
 import config from '@/payload.config'
-import './styles.css'
+
+export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const headers = await getHeaders()
-  const payloadConfig = await config
-  const payload = await getPayload({ config: payloadConfig })
-  const { user } = await payload.auth({ headers })
-
-  const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
+  const payload = await getPayload({ config })
+  const home = await payload.findGlobal({
+    slug: 'home',
+    depth: 1,
+    select: {
+      video: true,
+      audioTrack: true,
+      soundCloudUrl: true,
+      trackLink: true,
+      audioTitle: true,
+      showAudioCard: true,
+      audioAutoplay: true,
+    },
+  })
+  const { video, audioTrack } = home
+  const videoUrl = typeof video === 'object' ? video?.url : undefined
+  const uploadedAudio = typeof audioTrack === 'object' ? audioTrack?.url : undefined
+  const trackLink = home.trackLink ? parseTrackUrl(home.trackLink) : null
+  const configuredSoundCloud = home.soundCloudUrl ? parseTrackUrl(home.soundCloudUrl) : null
+  const linkedSoundCloud =
+    !uploadedAudio && trackLink && isSoundCloudTrack(trackLink) ? trackLink : null
+  const soundCloud =
+    configuredSoundCloud && isSoundCloudTrack(configuredSoundCloud)
+      ? configuredSoundCloud
+      : linkedSoundCloud
+  const audioUrl =
+    uploadedAudio || (trackLink && isDirectAudioUrl(trackLink) ? trackLink.href : undefined)
+  const href = trackLink?.href || soundCloud?.href || audioUrl
+  const autoplay = home.audioAutoplay ?? true
+  const track = { href, title: home.audioTitle?.trim() }
 
   return (
-    <div className="home">
-      <div className="content">
-        <picture>
-          <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg" />
-          <Image
-            alt="Payload Logo"
-            height={65}
-            src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg"
-            width={65}
-          />
-        </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
-        {user && <h1>Welcome back, {user.email}</h1>}
-        <div className="links">
-          <a
-            className="admin"
-            href={payloadConfig.routes.admin}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Go to admin panel
-          </a>
-          <a
-            className="docs"
-            href="https://payloadcms.com/docs"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Documentation
-          </a>
+    <PageContainer className="relative isolate min-h-dvh overflow-hidden bg-black pt-6 text-white lg:pt-8">
+      {videoUrl && <HeroVideo src={videoUrl} />}
+      <header className="flex items-center justify-between gap-4">
+        <h1
+          className={`type-site-title uppercase ${videoUrl ? 'text-neutral-400/65 mix-blend-luminosity motion-reduce:text-white motion-reduce:mix-blend-normal' : 'text-white'}`}
+        >
+          Aftab Darvishi
+        </h1>
+        <SiteMenu overVideo={Boolean(videoUrl)} />
+      </header>
+      {home.showAudioCard !== false && href && (
+        <div className="absolute inset-x-0 bottom-[13%] px-page-mobile lg:bottom-[17%] lg:px-page-desktop">
+          {soundCloud ? (
+            <HomeSoundCloud
+              {...track}
+              autoplay={autoplay}
+              key={soundCloud.href}
+              src={soundCloud.href}
+            />
+          ) : audioUrl ? (
+            <HomeAudio {...track} autoplay={autoplay} key={audioUrl} src={audioUrl} />
+          ) : (
+            <AudioCardControls {...track} />
+          )}
         </div>
-      </div>
-      <div className="footer">
-        <p>Update this page by editing</p>
-        <a className="codeLink" href={fileURL}>
-          <code>app/(frontend)/page.tsx</code>
-        </a>
-      </div>
-    </div>
+      )}
+      <ScrollCue />
+    </PageContainer>
   )
 }

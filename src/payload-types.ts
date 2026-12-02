@@ -87,8 +87,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    home: Home;
+  };
+  globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -314,6 +318,63 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  /**
+   * Upload an MP4 or WebM, or select a video from Media for the Home background.
+   */
+  video?: (number | null) | Media;
+  videoUrl?: string | null;
+  /**
+   * Upload an audio file or select a track from Media to play on Home.
+   */
+  audioTrack?: (number | null) | Media;
+  /**
+   * Paste the full SoundCloud track URL to use it instead of the audio file.
+   */
+  soundCloudUrl?: string | null;
+  /**
+   * Optional destination for the track title. Leave blank to open the SoundCloud track or audio file.
+   */
+  trackLink?: string | null;
+  /**
+   * The clickable track name shown under Now Playing.
+   */
+  audioTitle?: string | null;
+  audioSubtitle?: string | null;
+  /**
+   * Show the music card and enable audio playback on Home.
+   */
+  showAudioCard?: boolean | null;
+  /**
+   * Try to start the track when Home opens. Visitors can use the sound button if their browser blocks autoplay.
+   */
+  audioAutoplay?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  video?: T;
+  videoUrl?: T;
+  audioTrack?: T;
+  soundCloudUrl?: T;
+  trackLink?: T;
+  audioTitle?: T;
+  audioSubtitle?: T;
+  showAudioCard?: T;
+  audioAutoplay?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

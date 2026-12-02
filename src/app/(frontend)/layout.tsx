@@ -1,19 +1,17 @@
-import React from 'react'
-import './styles.css'
+import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+import { inclusiveSans, literata } from '@/styles/fonts'
+import '@/styles/globals.css'
+
+export const metadata: Metadata = {
+  title: 'Aftab Darvishi',
 }
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
-
+export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body>
-        <main>{children}</main>
-      </body>
+    <html lang="en" className={`${inclusiveSans.variable} ${literata.variable}`}>
+      <body className="type-body bg-white text-black">{children}</body>
     </html>
   )
 }

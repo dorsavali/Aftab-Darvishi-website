@@ -1,0 +1,35 @@
+@utility type-site-title {
+  @apply font-body text-base leading-[normal] font-bold lg:text-[1.625rem];
+}
+
+@utility type-menu {
+  @apply font-body text-xl leading-[normal] font-medium lg:text-[1.625rem];
+}
+
+@utility type-h1 {
+  @apply font-heading text-2xl leading-[3.0625rem] font-semibold lg:text-[2rem];
+}
+
+@utility type-h2 {
+  @apply font-heading text-base leading-6 font-medium lg:text-xl lg:leading-[2.025rem];
+}
+
+@utility type-subheading {
+  @apply font-body text-sm leading-4 font-medium lg:text-lg lg:leading-[1.81875rem];
+}
+
+@utility type-body {
+  @apply font-body text-sm leading-5 font-normal lg:text-base;
+}
+
+@utility type-caption {
+  @apply font-body text-xs leading-[1.125rem] font-normal lg:text-sm lg:leading-5;
+}
+
+@utility type-overline {
+  @apply font-body text-[0.9375rem] leading-[1.51875rem] font-normal underline;
+}
+
+@utility type-filter {
+  @apply font-body text-sm leading-[1.41875rem] font-medium italic lg:text-xs lg:leading-[1.125rem];
+}

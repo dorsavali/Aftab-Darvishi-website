@@ -1,0 +1,12 @@
+@import 'tailwindcss' source(none);
+@import './tokens.css';
+@import './typography.css';
+
+@source '../app/(frontend)';
+@source '../components';
+
+@layer base {
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-current;
+  }
+}
