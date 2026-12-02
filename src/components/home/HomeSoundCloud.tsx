@@ -89,7 +89,7 @@ export function HomeSoundCloud({ autoplay, src, ...track }: Props) {
       />
       {apiLoaded && (
         <iframe
-          allow="autoplay"
+          allow="autoplay; encrypted-media"
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[166px] w-full max-w-sm opacity-0"
           ref={iframe}

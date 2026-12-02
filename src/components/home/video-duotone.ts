@@ -14,11 +14,11 @@ in vec2 uv;
 out vec4 color;
 uniform sampler2D frameTexture;
 uniform vec2 crop;
+uniform vec3 highlight;
+uniform vec3 shadow;
+uniform float contrast;
+uniform float midpoint;
 
-const vec3 highlight = vec3(1.0, 0.95, 0.85);
-const vec3 shadow = vec3(0.05, 0.05, 0.2);
-const float contrast = 50.0;
-const float midpoint = 50.0;
 const float blendMix = 100.0;
 
 float srgbToLinear(float channel) {
@@ -83,7 +83,22 @@ function compileShader(
   return null;
 }
 
-export function createVideoDuotone(canvas: HTMLCanvasElement) {
+type DuotonePalette = {
+  contrast?: number
+  highlight: readonly [number, number, number]
+  midpoint?: number
+  shadow: readonly [number, number, number]
+}
+
+const defaultPalette: DuotonePalette = {
+  highlight: [1, 0.95, 0.85],
+  shadow: [0.05, 0.05, 0.2],
+}
+
+export function createVideoDuotone(
+  canvas: HTMLCanvasElement,
+  palette: DuotonePalette = defaultPalette,
+) {
   const gl = canvas.getContext("webgl2", { antialias: false });
   if (!gl) return null;
 
@@ -111,6 +126,16 @@ export function createVideoDuotone(canvas: HTMLCanvasElement) {
   }
 
   gl.useProgram(program);
+  gl.uniform3fv(
+    gl.getUniformLocation(program, "highlight"),
+    new Float32Array(palette.highlight),
+  );
+  gl.uniform3fv(
+    gl.getUniformLocation(program, "shadow"),
+    new Float32Array(palette.shadow),
+  );
+  gl.uniform1f(gl.getUniformLocation(program, "contrast"), palette.contrast ?? 50);
+  gl.uniform1f(gl.getUniformLocation(program, "midpoint"), palette.midpoint ?? 50);
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);

@@ -10,3 +10,17 @@
     @apply outline-2 outline-offset-4 outline-current;
   }
 }
+
+/*
+ * Tailwind's hover variants are gated by `(hover: hover)`. Some Windows
+ * touch devices report `hover: none` even while a mouse is in use, so keep
+ * the card interaction tied to the actual pseudo-class instead.
+ */
+.home-card:is(:hover, :focus-within) {
+  background-color: var(--color-primary-accent);
+  color: var(--color-white);
+}
+
+.home-card:is(:hover, :focus-within) .home-card-duotone {
+  opacity: 1;
+}

@@ -355,6 +355,33 @@ export interface Home {
    * Try to start the track when Home opens. Visitors can use the sound button if their browser blocks autoplay.
    */
   audioAutoplay?: boolean | null;
+  /**
+   * Add up to eight cards and drag them into their mobile reading order. Each desktop column can contain two cards.
+   */
+  cards?:
+    | {
+        /**
+         * Only used to recognize this card in Payload; it is not shown on the website.
+         */
+        adminLabel?: string | null;
+        /**
+         * Optional. Images are cropped without stretching when their displayed height exceeds 240px. Alt text comes from the Media item.
+         */
+        image?: (number | null) | Media;
+        title?: string | null;
+        text?: string | null;
+        link?: {
+          label?: string | null;
+          url?: string | null;
+          newTab?: boolean | null;
+        };
+        /**
+         * Mobile follows the drag-and-drop order above. Every desktop column accepts a maximum of two cards.
+         */
+        desktopColumn?: ('1' | '2' | '3' | '4') | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -372,6 +399,23 @@ export interface HomeSelect<T extends boolean = true> {
   audioSubtitle?: T;
   showAudioCard?: T;
   audioAutoplay?: T;
+  cards?:
+    | T
+    | {
+        adminLabel?: T;
+        image?: T;
+        title?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+            };
+        desktopColumn?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

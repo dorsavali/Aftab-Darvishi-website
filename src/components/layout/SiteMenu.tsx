@@ -12,7 +12,7 @@ export function SiteMenu({ overVideo }: { overVideo: boolean }) {
 
   const iconColor = overVideo
     ? 'text-neutral-400/65 mix-blend-luminosity motion-reduce:text-white motion-reduce:mix-blend-normal'
-    : 'text-white'
+    : 'text-primary-accent'
 
   function closeMenu() {
     dialog.current?.close()

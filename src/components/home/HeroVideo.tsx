@@ -1,131 +1,126 @@
-"use client";
+'use client'
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from 'react'
 
-import { createVideoDuotone } from "./video-duotone";
+import { createVideoDuotone } from './video-duotone'
 
 export function HeroVideo({ src }: { src: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const video = videoRef.current;
-    const canvas = canvasRef.current;
-    const hero = canvas?.closest("main");
-    if (!video || !canvas || !hero) return;
+    const video = videoRef.current
+    const canvas = canvasRef.current
+    const hero = canvas?.closest<HTMLElement>('[data-home-hero]')
+    if (!video || !canvas || !hero) return
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const hasVideoFrameCallback =
-      typeof video.requestVideoFrameCallback === "function";
-    let renderer: ReturnType<typeof createVideoDuotone> = null;
-    let frame: number | null = null;
-    let hovering = false;
-    let unavailable = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const hasVideoFrameCallback = typeof video.requestVideoFrameCallback === 'function'
+    let renderer: ReturnType<typeof createVideoDuotone> = null
+    let frame: number | null = null
+    let hovering = false
+    let unavailable = false
 
     function cancelFrame() {
-      if (frame === null) return;
+      if (frame === null) return
 
-      if (hasVideoFrameCallback) video.cancelVideoFrameCallback(frame);
-      else window.cancelAnimationFrame(frame);
-      frame = null;
+      if (hasVideoFrameCallback) video.cancelVideoFrameCallback(frame)
+      else window.cancelAnimationFrame(frame)
+      frame = null
     }
 
     function stopHover() {
-      hovering = false;
-      canvas.removeAttribute("data-active");
-      cancelFrame();
+      hovering = false
+      canvas.removeAttribute('data-active')
+      cancelFrame()
     }
 
     function drawFrame() {
-      frame = null;
-      if (!hovering || video.readyState < 2) return;
+      frame = null
+      if (!hovering || video.readyState < 2) return
 
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const width = Math.round(canvas.clientWidth * ratio);
-      const height = Math.round(canvas.clientHeight * ratio);
-      if (!width || !height || !video.videoWidth || !video.videoHeight) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      const width = Math.round(canvas.clientWidth * ratio)
+      const height = Math.round(canvas.clientHeight * ratio)
+      if (!width || !height || !video.videoWidth || !video.videoHeight) return
 
-      if (canvas.width !== width) canvas.width = width;
-      if (canvas.height !== height) canvas.height = height;
+      if (canvas.width !== width) canvas.width = width
+      if (canvas.height !== height) canvas.height = height
 
       try {
-        renderer ??= createVideoDuotone(canvas);
+        renderer ??= createVideoDuotone(canvas)
         if (!renderer) {
-          unavailable = true;
-          stopHover();
-          return;
+          unavailable = true
+          stopHover()
+          return
         }
 
-        renderer.draw(video, video.videoWidth, video.videoHeight);
+        renderer.draw(video, video.videoWidth, video.videoHeight)
       } catch {
-        unavailable = true;
-        stopHover();
-        return;
+        unavailable = true
+        stopHover()
+        return
       }
 
-      if (!canvas.hasAttribute("data-active"))
-        canvas.setAttribute("data-active", "");
+      if (!canvas.hasAttribute('data-active')) canvas.setAttribute('data-active', '')
       if (!video.paused) {
         frame = hasVideoFrameCallback
           ? video.requestVideoFrameCallback(drawFrame)
-          : window.requestAnimationFrame(drawFrame);
+          : window.requestAnimationFrame(drawFrame)
       }
     }
 
     function refreshFrame() {
-      cancelFrame();
-      drawFrame();
+      cancelFrame()
+      drawFrame()
     }
 
     function moveTint(event: PointerEvent) {
-      if (event.pointerType !== "mouse" || reducedMotion.matches || unavailable)
-        return;
+      if (event.pointerType !== 'mouse' || reducedMotion.matches || unavailable) return
 
-      const { left, top } = hero.getBoundingClientRect();
-      canvas.style.setProperty("--hover-x", `${event.clientX - left}px`);
-      canvas.style.setProperty("--hover-y", `${event.clientY - top}px`);
+      const { left, top } = hero.getBoundingClientRect()
+      canvas.style.setProperty('--hover-x', `${event.clientX - left}px`)
+      canvas.style.setProperty('--hover-y', `${event.clientY - top}px`)
 
       if (!hovering) {
-        hovering = true;
-        refreshFrame();
+        hovering = true
+        refreshFrame()
       }
     }
 
     function loseContext(event: Event) {
-      event.preventDefault();
-      stopHover();
-      renderer = null;
-      unavailable = true;
+      event.preventDefault()
+      stopHover()
+      renderer = null
+      unavailable = true
     }
 
     function restoreContext() {
-      unavailable = false;
+      unavailable = false
     }
 
-    const videoEvents = ["loadeddata", "play", "pause", "seeked"];
-    const resize = new ResizeObserver(refreshFrame);
-    resize.observe(hero);
-    hero.addEventListener("pointermove", moveTint);
-    hero.addEventListener("pointerleave", stopHover);
-    reducedMotion.addEventListener("change", stopHover);
-    canvas.addEventListener("webglcontextlost", loseContext);
-    canvas.addEventListener("webglcontextrestored", restoreContext);
-    for (const event of videoEvents)
-      video.addEventListener(event, refreshFrame);
+    const videoEvents = ['loadeddata', 'play', 'pause', 'seeked']
+    const resize = new ResizeObserver(refreshFrame)
+    resize.observe(hero)
+    hero.addEventListener('pointermove', moveTint)
+    hero.addEventListener('pointerleave', stopHover)
+    reducedMotion.addEventListener('change', stopHover)
+    canvas.addEventListener('webglcontextlost', loseContext)
+    canvas.addEventListener('webglcontextrestored', restoreContext)
+    for (const event of videoEvents) video.addEventListener(event, refreshFrame)
 
     return () => {
-      stopHover();
-      resize.disconnect();
-      hero.removeEventListener("pointermove", moveTint);
-      hero.removeEventListener("pointerleave", stopHover);
-      reducedMotion.removeEventListener("change", stopHover);
-      canvas.removeEventListener("webglcontextlost", loseContext);
-      canvas.removeEventListener("webglcontextrestored", restoreContext);
-      for (const event of videoEvents)
-        video.removeEventListener(event, refreshFrame);
-      renderer?.dispose();
-    };
-  }, [src]);
+      stopHover()
+      resize.disconnect()
+      hero.removeEventListener('pointermove', moveTint)
+      hero.removeEventListener('pointerleave', stopHover)
+      reducedMotion.removeEventListener('change', stopHover)
+      canvas.removeEventListener('webglcontextlost', loseContext)
+      canvas.removeEventListener('webglcontextrestored', restoreContext)
+      for (const event of videoEvents) video.removeEventListener(event, refreshFrame)
+      renderer?.dispose()
+    }
+  }, [src])
 
   return (
     <div
@@ -146,5 +141,5 @@ export function HeroVideo({ src }: { src: string }) {
         ref={canvasRef}
       />
     </div>
-  );
+  )
 }
