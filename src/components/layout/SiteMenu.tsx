@@ -3,11 +3,17 @@
 import Link from 'next/link'
 import { useRef } from 'react'
 
-const upcomingPages = ['About', 'Works', 'Discography', 'News', 'Contact']
+const upcomingPages = ['Works', 'Discography', 'News', 'Contact']
 const menuItemClass =
   'block transition-colors duration-[240ms] ease-out [&:is(:hover,:active,:focus-visible)]:text-light-accent motion-reduce:transition-none'
 
-export function SiteMenu({ overVideo }: { overVideo: boolean }) {
+export function SiteMenu({
+  currentPage = 'home',
+  overVideo,
+}: {
+  currentPage?: 'about' | 'home'
+  overVideo: boolean
+}) {
   const dialog = useRef<HTMLDialogElement>(null)
 
   const iconColor = overVideo
@@ -55,8 +61,23 @@ export function SiteMenu({ overVideo }: { overVideo: boolean }) {
         <nav aria-label="Main navigation" className="mt-5 lg:mt-7">
           <ul className="type-menu flex flex-col gap-7 lg:gap-9">
             <li>
-              <Link aria-current="page" className={menuItemClass} href="/" onClick={closeMenu}>
+              <Link
+                aria-current={currentPage === 'home' ? 'page' : undefined}
+                className={menuItemClass}
+                href="/"
+                onClick={closeMenu}
+              >
                 Home
+              </Link>
+            </li>
+            <li>
+              <Link
+                aria-current={currentPage === 'about' ? 'page' : undefined}
+                className={menuItemClass}
+                href="/about"
+                onClick={closeMenu}
+              >
+                About
               </Link>
             </li>
             {upcomingPages.map((label) => (

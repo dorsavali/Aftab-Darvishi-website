@@ -49,7 +49,7 @@ export function HomeHeader({ startsOverVideo }: { startsOverVideo: boolean }) {
       >
         Aftab Darvishi
       </h1>
-      <SiteMenu overVideo={overVideo} />
+      <SiteMenu currentPage="home" overVideo={overVideo} />
     </header>
   )
 }

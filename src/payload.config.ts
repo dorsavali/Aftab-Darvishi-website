@@ -9,7 +9,9 @@ import { GetPlatformProxyOptions } from 'wrangler'
 import { r2Storage } from '@payloadcms/storage-r2'
 
 import { Users } from './collections/Users'
+import { Downloads } from './collections/Downloads'
 import { Media } from './collections/Media'
+import { About } from './globals/About'
 import { Home } from './globals/Home'
 
 const filename = fileURLToPath(import.meta.url)
@@ -67,19 +69,19 @@ export default buildConfig({
   auth: {
     passwordHashIterations: 100000,
   },
-  collections: [Users, Media],
-  globals: [Home],
+  collections: [Users, Media, Downloads],
+  globals: [Home, About],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: sqliteD1Adapter({ binding: cloudflare.env.D1 }),
+  db: sqliteD1Adapter({ binding: cloudflare.env.D1, push: false }),
   logger: isProduction ? cloudflareLogger : undefined,
   plugins: [
     r2Storage({
       bucket: cloudflare.env.R2,
-      collections: { media: true },
+      collections: { downloads: true, media: true },
     }),
   ],
 })

@@ -24,3 +24,63 @@
 .home-card:is(:hover, :focus-within) .home-card-duotone {
   opacity: 1;
 }
+
+.about-richtext > :first-child {
+  margin-top: 0;
+}
+
+.about-richtext > :last-child {
+  margin-bottom: 0;
+}
+
+.about-richtext p,
+.about-richtext ul,
+.about-richtext ol,
+.about-richtext blockquote {
+  margin-block: 0 0.7rem;
+}
+
+.about-richtext p:empty,
+.about-richtext p:has(> br:only-child) {
+  display: none;
+}
+
+.about-richtext h2,
+.about-richtext h3,
+.about-richtext h4 {
+  margin-block: 1.75rem 0.75rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.about-richtext a {
+  text-decoration: underline;
+  text-underline-offset: 0.125rem;
+}
+
+.about-richtext[lang='fa'],
+.about-richtext[lang='fa'] :is(h2, h3, h4) {
+  font-family: var(--font-gozaar), Tahoma, sans-serif;
+}
+
+.about-language-button:hover {
+  border-color: var(--color-secondary-accent);
+  color: var(--color-secondary-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-biography-enter {
+    animation: about-biography-enter 220ms ease-out both;
+  }
+}
+
+@keyframes about-biography-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

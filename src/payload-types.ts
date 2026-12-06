@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    downloads: Download;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +79,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    downloads: DownloadsSelect<false> | DownloadsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -89,9 +91,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     home: Home;
+    about: About;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
   };
   locale: null;
   widgets: {
@@ -166,6 +170,33 @@ export interface Media {
   height?: number | null;
 }
 /**
+ * Files offered as downloads on the website, such as the biography PDF or portrait archive.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads".
+ */
+export interface Download {
+  id: number;
+  /**
+   * Only used to recognize the file in Payload. The public link label is managed on the About Page.
+   */
+  label: string;
+  /**
+   * Optional internal note. This text is not shown on the website.
+   */
+  description?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -196,6 +227,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'downloads';
+        value: number | Download;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -268,6 +303,24 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads_select".
+ */
+export interface DownloadsSelect<T extends boolean = true> {
+  label?: T;
+  description?: T;
   _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -386,6 +439,153 @@ export interface Home {
   createdAt?: string | null;
 }
 /**
+ * All text, images, downloads, and interview content used on the About page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  /**
+   * Exactly seven images displayed as overlapping purple and yellow layers. Visitors can drag the layers, and their arrangement changes on every page load. On desktop, the hovered row becomes full color; on mobile, rows become active in this order.
+   */
+  heroImages?:
+    | {
+        /**
+         * Only used to recognize this layer in Payload; it is not shown on the website.
+         */
+        adminLabel?: string | null;
+        /**
+         * Source image for this collage layer. Its alt text comes from the selected Media item.
+         */
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Seconds before the next collage image becomes the full-color top layer on touch devices.
+   */
+  mobileCycleSeconds: number;
+  /**
+   * Shown on the English language button above the biography.
+   */
+  englishLabel: string;
+  /**
+   * Shown on the Persian language button above the biography.
+   */
+  persianLabel: string;
+  /**
+   * English biography displayed in the main text column of the About page.
+   */
+  biographyEnglish?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Persian RTL biography displayed when visitors choose the Persian language button.
+   */
+  biographyPersian?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * The first row is the initial large portrait. The remaining rows appear as selectable thumbnails underneath it.
+   */
+  portraits?:
+    | {
+        /**
+         * Only used to recognize this portrait in Payload; it is not shown on the website.
+         */
+        adminLabel?: string | null;
+        /**
+         * Displayed in the About portrait gallery. Its alt text comes from the selected Media item.
+         */
+        image: number | Media;
+        /**
+         * Caption displayed under the gallery while this portrait is selected, for example “Name · 2025”.
+         */
+        credit?: string | null;
+        /**
+         * When enabled, the public download link points directly to this portrait image. Disable it for portraits that must not be downloadable.
+         */
+        allowDownload?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Text of the link that downloads the currently selected portrait.
+   */
+  portraitsDownloadLabel?: string | null;
+  /**
+   * Text of the link to the biography PDF selected below.
+   */
+  biographyDownloadLabel?: string | null;
+  /**
+   * Optional PDF opened by the “Download Bio” link below the gallery.
+   */
+  biographyDownload?: (number | null) | Download;
+  /**
+   * Heading shown directly above the interview cards.
+   */
+  interviewsHeading?: string | null;
+  /**
+   * Up to four cards shown in one desktop row and a single mobile column. Images use the purple-and-yellow hover treatment.
+   */
+  interviews?:
+    | {
+        /**
+         * Only used to recognize this interview in Payload; it is not shown on the website.
+         */
+        adminLabel?: string | null;
+        /**
+         * Optional replacement thumbnail. Leave empty to use the official YouTube thumbnail generated from the YouTube URL below.
+         */
+        image?: (number | null) | Media;
+        /**
+         * Optional interview title revealed in the card hover panel.
+         */
+        title?: string | null;
+        /**
+         * Optional summary revealed under the title in the card hover panel.
+         */
+        text?: string | null;
+        /**
+         * YouTube watch, share, Shorts, or embed URL opened in the dark video overlay when a visitor selects this interview card.
+         */
+        link?: string | null;
+        /**
+         * Open the interview destination in a separate browser tab.
+         */
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
@@ -414,6 +614,51 @@ export interface HomeSelect<T extends boolean = true> {
               newTab?: T;
             };
         desktopColumn?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  heroImages?:
+    | T
+    | {
+        adminLabel?: T;
+        image?: T;
+        id?: T;
+      };
+  mobileCycleSeconds?: T;
+  englishLabel?: T;
+  persianLabel?: T;
+  biographyEnglish?: T;
+  biographyPersian?: T;
+  portraits?:
+    | T
+    | {
+        adminLabel?: T;
+        image?: T;
+        credit?: T;
+        allowDownload?: T;
+        id?: T;
+      };
+  portraitsDownloadLabel?: T;
+  biographyDownloadLabel?: T;
+  biographyDownload?: T;
+  interviewsHeading?: T;
+  interviews?:
+    | T
+    | {
+        adminLabel?: T;
+        image?: T;
+        title?: T;
+        text?: T;
+        link?: T;
+        newTab?: T;
         id?: T;
       };
   updatedAt?: T;

@@ -1,5 +1,14 @@
 import localFont from 'next/font/local'
 
+export const gozaar = localFont({
+  src: './gozaar-regular.ttf',
+  weight: '400',
+  variable: '--font-gozaar',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+})
+
 export const inclusiveSans = localFont({
   src: [
     { path: './inclusive-sans.woff2', style: 'normal', weight: '300 700' },

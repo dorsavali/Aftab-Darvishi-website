@@ -1,9 +1,12 @@
-import * as migration_20260918_151419_initial from './20260918_151419_initial'
-import * as migration_20261201_200945_home from './20261201_200945_home'
-import * as migration_20261201_201449_home_video_upload from './20261201_201449_home_video_upload'
-import * as migration_20261201_205008_home_soundcloud from './20261201_205008_home_soundcloud'
-import * as migration_20261201_205907_home_track_card from './20261201_205907_home_track_card'
-import * as migration_20261202_191434_home_cards from './20261202_191434_home_cards'
+import * as migration_20260918_151419_initial from './20260918_151419_initial';
+import * as migration_20261201_200945_home from './20261201_200945_home';
+import * as migration_20261201_201449_home_video_upload from './20261201_201449_home_video_upload';
+import * as migration_20261201_205008_home_soundcloud from './20261201_205008_home_soundcloud';
+import * as migration_20261201_205907_home_track_card from './20261201_205907_home_track_card';
+import * as migration_20261202_191434_home_cards from './20261202_191434_home_cards';
+import * as migration_20261205_071647_about_page from './20261205_071647_about_page';
+import * as migration_20261205_090724_about_portrait_downloads from './20261205_090724_about_portrait_downloads';
+import * as migration_20261205_103159_about_download_link_labels from './20261205_103159_about_download_link_labels';
 
 export const migrations = [
   {
@@ -36,4 +39,19 @@ export const migrations = [
     down: migration_20261202_191434_home_cards.down,
     name: '20261202_191434_home_cards',
   },
-]
+  {
+    up: migration_20261205_071647_about_page.up,
+    down: migration_20261205_071647_about_page.down,
+    name: '20261205_071647_about_page',
+  },
+  {
+    up: migration_20261205_090724_about_portrait_downloads.up,
+    down: migration_20261205_090724_about_portrait_downloads.down,
+    name: '20261205_090724_about_portrait_downloads',
+  },
+  {
+    up: migration_20261205_103159_about_download_link_labels.up,
+    down: migration_20261205_103159_about_download_link_labels.down,
+    name: '20261205_103159_about_download_link_labels'
+  },
+];
