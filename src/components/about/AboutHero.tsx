@@ -45,6 +45,10 @@ function clamp(value: number, min = 0, max = 1) {
   return Math.min(Math.max(value, min), max)
 }
 
+function translate(x: number, y: number) {
+  return `translate3d(${x}px, ${y}px, 0)`
+}
+
 function lerp(from: number, to: number, amount: number) {
   return from + (to - from) * amount
 }
@@ -67,7 +71,9 @@ function randomizeLayouts(layouts: typeof desktopLayouts, count: number) {
 function CollageImage({ active, image }: { active: boolean; image: AboutHeroImage }) {
   const imageRef = useRef<HTMLImageElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const rasterRef = useRef<HTMLCanvasElement | null>(null)
   const rendererRef = useRef<ReturnType<typeof createVideoDuotone>>(null)
+  const lastDrawRef = useRef<{ src: string; width: number; height: number } | null>(null)
   const [rasterReady, setRasterReady] = useState(false)
 
   const drawDuotone = useCallback(() => {
@@ -79,6 +85,8 @@ function CollageImage({ active, image }: { active: boolean; image: AboutHeroImag
     const width = Math.round(canvas.clientWidth * density)
     const height = Math.round(canvas.clientHeight * density)
     if (!width || !height) return
+    const lastDraw = lastDrawRef.current
+    if (lastDraw?.src === source.currentSrc && lastDraw.width === width && lastDraw.height === height) return
 
     const renderer = rendererRef.current ??= createVideoDuotone(canvas, {
       contrast: 15,
@@ -87,9 +95,32 @@ function CollageImage({ active, image }: { active: boolean; image: AboutHeroImag
     })
     if (!renderer) return
 
+    // Crop and resize before uploading the texture. A small WebP can still decode
+    // to tens of megabytes, and the layer only needs pixels at its display size.
+    const raster = rasterRef.current ??= document.createElement('canvas')
+    if (raster.width !== width) raster.width = width
+    if (raster.height !== height) raster.height = height
+    const context = raster.getContext('2d')
+    if (!context) return
+    const scale = Math.max(width / source.naturalWidth, height / source.naturalHeight)
+    const cropWidth = width / scale
+    const cropHeight = height / scale
+    context.clearRect(0, 0, width, height)
+    context.drawImage(
+      source,
+      (source.naturalWidth - cropWidth) / 2,
+      (source.naturalHeight - cropHeight) / 2,
+      cropWidth,
+      cropHeight,
+      0,
+      0,
+      width,
+      height,
+    )
     canvas.width = width
     canvas.height = height
-    renderer.draw(source, source.naturalWidth, source.naturalHeight)
+    renderer.draw(raster, width, height)
+    lastDrawRef.current = { src: source.currentSrc, width, height }
     setRasterReady(true)
   }, [])
 
@@ -100,6 +131,7 @@ function CollageImage({ active, image }: { active: boolean; image: AboutHeroImag
     observer.observe(canvas)
     const handleContextLoss = (event: Event) => {
       event.preventDefault()
+      lastDrawRef.current = null
       setRasterReady(false)
     }
     const handleContextRestore = () => {
@@ -114,6 +146,8 @@ function CollageImage({ active, image }: { active: boolean; image: AboutHeroImag
       canvas.removeEventListener('webglcontextrestored', handleContextRestore)
       rendererRef.current?.dispose()
       rendererRef.current = null
+      rasterRef.current = null
+      lastDrawRef.current = null
     }
   }, [drawDuotone])
 
@@ -156,13 +190,17 @@ export function AboutHero({
   const stageRef = useRef<HTMLDivElement>(null)
   const layerRefs = useRef<Array<HTMLButtonElement | null>>([])
   const dragOffsetsRef = useRef<Array<{ x: number; y: number }>>([])
+  const scheduleFrameRef = useRef<(() => void) | null>(null)
+  const focusedIndexRef = useRef<number | null>(null)
+  const hoveredIndexRef = useRef<number | null>(null)
   const dragRef = useRef<{
     index: number
-    originX: number
-    originY: number
+    grabX: number
+    grabY: number
     pointerId: number
-    startX: number
-    startY: number
+    x: number
+    y: number
+    ended: boolean
   } | null>(null)
   const randomizedLayoutsRef = useRef<{
     count: number
@@ -176,40 +214,47 @@ export function AboutHero({
   const [reduceMotion, setReduceMotion] = useState(false)
 
   function startDrag(index: number, event: ReactPointerEvent<HTMLButtonElement>) {
-    if (event.pointerType !== 'mouse' || frameRef.current?.dataset.collapsed === 'true') return
+    if (
+      event.pointerType !== 'mouse' || event.button !== 0 ||
+      dragRef.current || frameRef.current?.dataset.collapsed === 'true'
+    ) return
 
     event.preventDefault()
     setActiveIndex(index)
-    const offset = dragOffsetsRef.current[index] || { x: 0, y: 0 }
+    const bounds = event.currentTarget.getBoundingClientRect()
     dragRef.current = {
       index,
-      originX: offset.x,
-      originY: offset.y,
+      grabX: event.clientX - bounds.left,
+      grabY: event.clientY - bounds.top,
       pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
+      x: event.clientX,
+      y: event.clientY,
+      ended: false,
     }
     event.currentTarget.setPointerCapture(event.pointerId)
+    scheduleFrameRef.current?.()
   }
 
   function moveDrag(index: number, event: ReactPointerEvent<HTMLButtonElement>) {
     const drag = dragRef.current
-    if (!drag || drag.index !== index || drag.pointerId !== event.pointerId) return
-
-    const offset = {
-      x: drag.originX + event.clientX - drag.startX,
-      y: drag.originY + event.clientY - drag.startY,
-    }
-    dragOffsetsRef.current[index] = offset
-    event.currentTarget.style.transform = `translate3d(${offset.x}px, ${offset.y}px, 0)`
+    if (!drag || drag.ended || drag.index !== index || drag.pointerId !== event.pointerId) return
+    drag.x = event.clientX
+    drag.y = event.clientY
+    scheduleFrameRef.current?.()
   }
 
   function stopDrag(event: ReactPointerEvent<HTMLButtonElement>) {
-    if (dragRef.current?.pointerId !== event.pointerId) return
+    const drag = dragRef.current
+    if (!drag || drag.ended || drag.pointerId !== event.pointerId) return
+    if (event.type === 'pointerup') {
+      drag.x = event.clientX
+      drag.y = event.clientY
+    }
+    drag.ended = true
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId)
     }
-    dragRef.current = null
+    scheduleFrameRef.current?.()
   }
 
   useEffect(() => {
@@ -262,14 +307,15 @@ export function AboutHero({
 
     let animationFrame = 0
     let frameTime: number | null = null
-    let shownProgress = 0
-    let lastDrawnProgress = -1
+    let currentProgress = 0
+    let targetProgress = 0
     let isMobile = false
-    let dockTravel = 1
-    let collapseTravel = 1
     let rootTop = 0
     let railTop = 0
     let startHeight = 0
+    let collapseTravel = 1
+    let collapsedStageHeight = 0
+    const released = new Map<number, { x: number; y: number }>()
     let layers: Array<{
       element: HTMLButtonElement
       left: number
@@ -280,59 +326,74 @@ export function AboutHero({
     }> = []
     let stripHeight = 80
 
-    const renderLayout = (now: number, immediate = false) => {
-      animationFrame = 0
-      const scrolled = window.scrollY - rootTop
-      const progress = isMobile ? 0 : clamp(scrolled / collapseTravel)
-      const target = reduceMotion ? Number(progress > 0) : progress + 0.45 * progress * (1 - progress)
+    const paint = (amount: number) => {
+      const progress = currentProgress
+      // The reference starts aligning the images before the crop becomes prominent.
+      const positionProgress = 1 - (1 - progress) ** 1.35
+      const frameProgress = progress ** 1.2
+      const height = lerp(startHeight, stripHeight, frameProgress)
+      const nextHeight = `${lerp(railTop + startHeight, collapsedStageHeight, frameProgress)}px`
+      const nextClip = `inset(0 0 ${startHeight - height}px 0)`
+      if (stage.style.height !== nextHeight) stage.style.height = nextHeight
+      if (frame.style.clipPath !== nextClip) frame.style.clipPath = nextClip
+      const collapsed = String(progress === 1)
+      if (frame.dataset.collapsed !== collapsed) frame.dataset.collapsed = collapsed
 
-      if (immediate || reduceMotion || isMobile) {
-        shownProgress = target
-      } else {
-        // Wheel ticks can be discrete; follow their target with a short, refresh-rate-independent blend.
-        const elapsed = frameTime === null ? 8 : Math.min(now - frameTime, 32)
-        const catchUp = 1 - Math.exp(-elapsed / 34)
-        shownProgress = lerp(shownProgress, target, catchUp)
-        if (Math.abs(target - shownProgress) < 0.008) shownProgress = target
+      const drag = dragRef.current
+      const bounds = drag ? frame.getBoundingClientRect() : null
+      const weight = 1 - positionProgress
+      for (const { element, index, left, top, endLeft, endTop } of layers) {
+        const baseX = lerp(left, endLeft, positionProgress)
+        const baseY = lerp(top, endTop, positionProgress)
+        const offset = dragOffsetsRef.current[index]
+        let x = baseX + (offset?.x ?? 0) * weight
+        let y = baseY + (offset?.y ?? 0) * weight
+        if (drag?.index === index && bounds) {
+          released.delete(index)
+          x = drag.x - bounds.left - drag.grabX
+          y = drag.y - bounds.top - drag.grabY
+          if (drag.ended) {
+            dragOffsetsRef.current[index] = { x: x - baseX, y: y - baseY }
+            released.set(index, { x, y })
+            dragRef.current = null
+            setActiveIndex(hoveredIndexRef.current ?? focusedIndexRef.current)
+          }
+        } else {
+          const release = released.get(index)
+          if (release) {
+            if (Math.hypot(release.x - x, release.y - y) < 0.5 || reduceMotion) {
+              released.delete(index)
+            } else {
+              release.x = x = lerp(release.x, x, amount)
+              release.y = y = lerp(release.y, y, amount)
+            }
+          }
+        }
+        const transform = translate(x, y)
+        if (element.style.transform !== transform) element.style.transform = transform
       }
+    }
 
-      if (shownProgress !== target) {
+    const animate = (now: number) => {
+      animationFrame = 0
+      const elapsed = frameTime === null ? 16 : Math.max(0, now - frameTime)
+      const amount = reduceMotion ? 1 : 1 - Math.exp(-elapsed / 34)
+      const progress = lerp(currentProgress, targetProgress, amount)
+      currentProgress = Math.abs(progress - targetProgress) <= 0.001 ? targetProgress : progress
+      paint(amount)
+      if (currentProgress !== targetProgress || released.size) {
         frameTime = now
-        animationFrame = window.requestAnimationFrame(renderLayout)
+        scheduleFrame()
       } else {
         frameTime = null
       }
-
-      const height = lerp(startHeight, stripHeight, shownProgress)
-      if (!isMobile) {
-        // The sticky rail is bounded by the stage even when scroll paints before JS.
-        const stageHeight = railTop + Math.min(startHeight, height + clamp(scrolled, 0, dockTravel))
-        const nextHeight = `${stageHeight}px`
-        if (stage.style.height !== nextHeight) stage.style.height = nextHeight
-      }
-      if (shownProgress === lastDrawnProgress) return
-      if (lastDrawnProgress === 0 && shownProgress > 0) {
-        dragRef.current = null
-        setActiveIndex(null)
-      }
-      lastDrawnProgress = shownProgress
-
-      rail.style.height = `${height}px`
-      frame.style.clipPath = `inset(0 0 ${startHeight - height}px 0)`
-      const collapsed = String(shownProgress === 1)
-      const moving = String(shownProgress > 0)
-      if (frame.dataset.collapsed !== collapsed) frame.dataset.collapsed = collapsed
-      if (frame.dataset.moving !== moving) frame.dataset.moving = moving
-
-      for (const { element, left, top, endLeft, endTop, index } of layers) {
-        // Only the shared frame crops the row; each photo keeps its original box.
-        element.style.translate = `${lerp(left, endLeft, shownProgress)}px ${lerp(top, endTop, shownProgress)}px`
-        const offset = dragOffsetsRef.current[index] || { x: 0, y: 0 }
-        if (offset.x || offset.y) {
-          element.style.transform = `translate3d(${offset.x * (1 - shownProgress)}px, ${offset.y * (1 - shownProgress)}px, 0)`
-        }
-      }
     }
+
+    const scheduleFrame = () => {
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(animate)
+    }
+
+    const readProgress = () => isMobile ? 0 : clamp((window.scrollY - rootTop) / collapseTravel)
 
     const measure = () => {
       const viewportWidth = window.innerWidth
@@ -348,12 +409,12 @@ export function AboutHero({
       stripHeight = clamp(width * 0.08, 72, 104)
       const segmentWidth = width / images.length
       rootTop = root.getBoundingClientRect().top + window.scrollY
-      const heroHeight = railTop + startHeight
       const fullTravel = Math.max(1, startHeight - stripHeight)
       collapseTravel = Math.min(fullTravel, clamp(fullTravel * 0.52, 144, 260))
-      dockTravel = Math.min(fullTravel, collapseTravel + 48)
-      stage.style.height = `${heroHeight}px`
+      const stripTravel = Math.min(fullTravel, collapseTravel + 48)
+      collapsedStageHeight = railTop + stripHeight + stripTravel
       rail.style.setProperty('--collage-top', `${railTop}px`)
+      rail.style.height = isMobile ? '0px' : `${stripHeight}px`
       frame.style.left = `${pagePadding}px`
       frame.style.width = `${width}px`
       frame.style.height = `${startHeight}px`
@@ -365,33 +426,48 @@ export function AboutHero({
         const layout = layouts[index % layouts.length]
         const layerWidth = (layout.width / 100) * width
         const height = (layout.height / 100) * startHeight
+        const left = (layout.left / 100) * width
+        const top = (layout.top / 100) * startHeight
         element.style.width = `${layerWidth}px`
         element.style.height = `${height}px`
         return [{
           element,
-          left: (layout.left / 100) * width,
-          top: (layout.top / 100) * startHeight,
+          left,
+          top,
           endLeft: segmentWidth * (index + 0.5) - layerWidth / 2,
           endTop: (stripHeight - height) / 2,
           index,
         }]
       })
-      lastDrawnProgress = -1
-      window.cancelAnimationFrame(animationFrame)
-      renderLayout(performance.now(), true)
+      currentProgress = targetProgress = readProgress()
+      released.clear()
+      paint(1)
     }
 
     const onScroll = () => {
-      if (!isMobile && !animationFrame) animationFrame = window.requestAnimationFrame(renderLayout)
+      if (isMobile) return
+      targetProgress = readProgress()
+      if (reduceMotion) {
+        currentProgress = targetProgress
+        paint(1)
+      } else if (currentProgress !== targetProgress || dragRef.current) {
+        scheduleFrame()
+      }
     }
 
+    scheduleFrameRef.current = scheduleFrame
     measure()
     setReady(true)
     window.addEventListener('resize', measure)
     window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
+      scheduleFrameRef.current = null
       window.cancelAnimationFrame(animationFrame)
+      const drag = dragRef.current
+      const layer = layers.find(({ index }) => index === drag?.index)?.element
+      dragRef.current = null
+      if (drag && layer?.hasPointerCapture(drag.pointerId)) layer.releasePointerCapture(drag.pointerId)
       window.removeEventListener('resize', measure)
       window.removeEventListener('scroll', onScroll)
     }
@@ -414,7 +490,7 @@ export function AboutHero({
         ref={railRef}
       >
       <div
-        className={`pointer-events-auto absolute isolate overflow-hidden bg-white lg:data-[moving=true]:pointer-events-none ${
+        className={`pointer-events-auto absolute isolate overflow-hidden bg-white lg:data-[collapsed=true]:pointer-events-none ${
           ready ? 'opacity-100' : 'opacity-0'
         }`}
         data-about-collage
@@ -426,29 +502,40 @@ export function AboutHero({
           return (
             <button
               aria-label={image.label?.trim() || image.alt || `Collage image ${index + 1}`}
-              className={`absolute top-0 left-0 cursor-grab touch-pan-y overflow-hidden bg-primary-accent transition-[opacity,box-shadow] duration-150 ease-out active:cursor-grabbing focus-visible:z-[60] motion-reduce:transition-none lg:touch-none ${
+              className={`absolute top-0 left-0 cursor-grab touch-pan-y overflow-hidden transition-[opacity,box-shadow] duration-150 ease-out active:cursor-grabbing focus-visible:z-[60] motion-reduce:transition-none lg:touch-none ${
                 active
                   ? 'mix-blend-normal opacity-100 shadow-[0_12px_40px_rgba(42,23,61,0.2)]'
                   : 'mix-blend-darken opacity-40'
               }`}
               key={image.id}
-              onBlur={() => !mobileMode && setActiveIndex(null)}
+              onBlur={() => {
+                focusedIndexRef.current = null
+                if (!mobileMode && !dragRef.current) setActiveIndex(hoveredIndexRef.current)
+              }}
               onClick={() => {
                 if (!mobileMode) return
                 setActiveIndex(index)
                 setCycleRevision((value) => value + 1)
               }}
-              onFocus={() => setActiveIndex(index)}
+              onFocus={() => {
+                focusedIndexRef.current = index
+                if (!dragRef.current) setActiveIndex(index)
+              }}
               onPointerEnter={(event) => {
-                if (event.pointerType === 'mouse') setActiveIndex(index)
+                if (event.pointerType !== 'mouse') return
+                hoveredIndexRef.current = index
+                if (!dragRef.current) setActiveIndex(index)
               }}
               onPointerLeave={(event) => {
-                if (event.pointerType === 'mouse' && !dragRef.current) setActiveIndex(null)
+                if (event.pointerType !== 'mouse') return
+                if (hoveredIndexRef.current === index) hoveredIndexRef.current = null
+                if (!dragRef.current) setActiveIndex(hoveredIndexRef.current ?? focusedIndexRef.current)
               }}
               onPointerDown={(event) => startDrag(index, event)}
               onPointerMove={(event) => moveDrag(index, event)}
               onPointerUp={stopDrag}
               onPointerCancel={stopDrag}
+              onLostPointerCapture={stopDrag}
               ref={(element) => {
                 layerRefs.current[index] = element
               }}

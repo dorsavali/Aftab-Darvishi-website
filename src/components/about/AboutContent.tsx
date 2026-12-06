@@ -82,6 +82,7 @@ function PortraitGallery({
   const [order, setOrder] = useState(() => portraits.map((item) => item.id))
   const [originalSources, setOriginalSources] = useState<Set<string>>(() => new Set())
   const [width, setWidth] = useState(0)
+  const [hasSelected, setHasSelected] = useState(false)
   const galleryRef = useRef<HTMLDivElement>(null)
   const orderedPortraits = order
     .map((id) => portraits.find((item) => item.id === id))
@@ -107,8 +108,11 @@ function PortraitGallery({
 
   const columns = Math.max(1, thumbnails.length)
   const frameHeight = (width * portrait.height) / portrait.width
+  const thumbnailSize = width / columns
+  const motion = hasSelected ? 'duration-[220ms] ease-out motion-reduce:transition-none' : ''
 
   function selectPortrait(id: string) {
+    setHasSelected(true)
     setOrder((current) => {
       const slot = current.indexOf(id)
       if (slot < 1) return current
@@ -122,7 +126,7 @@ function PortraitGallery({
     <div className="w-full min-w-0" data-about-portraits>
       <div className="relative isolate" ref={galleryRef}>
         <div
-          className="w-full transition-[height] duration-[220ms] ease-out motion-reduce:transition-none"
+          className={`w-full ${hasSelected ? `transition-[height] ${motion}` : ''}`}
           data-portrait-frame
           style={{
             aspectRatio: width ? undefined : `${portrait.width} / ${portrait.height}`,
@@ -148,6 +152,13 @@ function PortraitGallery({
         {portraits.map((item) => {
           const selected = portrait === item
           const slot = thumbnails.findIndex((thumbnail) => thumbnail.id === item.id)
+          const height = width * item.height / item.width
+          // Give each image a fixed, natural aspect ratio. Scale uniformly and crop to the thumbnail.
+          const scale = width && !selected ? thumbnailSize / Math.min(width, height) : 1
+          const cropX = width && !selected ? Math.max(0, (width - thumbnailSize / scale) / 2) : 0
+          const cropY = width && !selected ? Math.max(0, (height - thumbnailSize / scale) / 2) : 0
+          const x = width && !selected ? slot * thumbnailSize - cropX * scale : 0
+          const y = width && !selected ? frameHeight - cropY * scale : 0
           const unoptimized =
             item.hasDisplayImage ||
             !item.src.startsWith('/api/media/file/') ||
@@ -156,7 +167,7 @@ function PortraitGallery({
           return (
             <div
               aria-hidden={!selected}
-              className={`pointer-events-none absolute top-0 left-0 overflow-hidden transition-[translate,width,height] duration-[220ms] ease-out motion-reduce:transition-none ${selected ? 'z-10' : 'z-0'}`}
+              className={`pointer-events-none absolute top-0 left-0 origin-top-left overflow-hidden ${hasSelected ? `transition-[transform,clip-path] ${motion}` : ''} ${selected ? 'z-10' : 'z-0'}`}
               data-portrait-photo={item.id}
               data-selected={selected}
               key={item.id}
@@ -165,10 +176,10 @@ function PortraitGallery({
                 top: !width && !selected ? 'auto' : 0,
                 bottom: !width && !selected ? 0 : undefined,
                 left: !width && !selected ? `${(slot / columns) * 100}%` : 0,
-                width: selected ? '100%' : `${100 / columns}%`,
-                height: width ? (selected ? frameHeight : width / columns) : undefined,
-                translate:
-                  width && !selected ? `${(slot * width) / columns}px ${frameHeight}px` : '0px 0px',
+                width: width || (selected ? '100%' : `${100 / columns}%`),
+                height: width ? height : undefined,
+                transform: width ? `translate3d(${x}px, ${y}px, 0) scale(${scale})` : undefined,
+                clipPath: width ? `inset(${cropY}px ${cropX}px)` : undefined,
               }}
             >
               <Image
