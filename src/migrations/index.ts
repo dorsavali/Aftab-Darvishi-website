@@ -7,6 +7,7 @@ import * as migration_20261202_191434_home_cards from './20261202_191434_home_ca
 import * as migration_20261205_071647_about_page from './20261205_071647_about_page';
 import * as migration_20261205_090724_about_portrait_downloads from './20261205_090724_about_portrait_downloads';
 import * as migration_20261205_103159_about_download_link_labels from './20261205_103159_about_download_link_labels';
+import * as migration_20261206_082609_about_portrait_display_image from './20261206_082609_about_portrait_display_image';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261205_103159_about_download_link_labels.up,
     down: migration_20261205_103159_about_download_link_labels.down,
-    name: '20261205_103159_about_download_link_labels'
+    name: '20261205_103159_about_download_link_labels',
+  },
+  {
+    up: migration_20261206_082609_about_portrait_display_image.up,
+    down: migration_20261206_082609_about_portrait_display_image.down,
+    name: '20261206_082609_about_portrait_display_image'
   },
 ];

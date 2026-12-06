@@ -170,14 +170,25 @@ export const About: GlobalConfig = {
                 },
                 {
                   name: 'image',
-                  label: 'Portrait image',
+                  label: 'Original portrait image',
                   type: 'upload',
                   relationTo: 'media',
                   required: true,
                   filterOptions: { mimeType: { contains: 'image/' } },
                   admin: {
                     description:
-                      'Displayed in the About portrait gallery. Its alt text comes from the selected Media item.',
+                      'Used for the download link and shown in the gallery when no display image is selected.',
+                  },
+                },
+                {
+                  name: 'displayImage',
+                  label: 'Lightweight display image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  filterOptions: { mimeType: { contains: 'image/' } },
+                  admin: {
+                    description:
+                      'Optional smaller version used for both the large portrait and its thumbnail. Use the same crop as the original.',
                   },
                 },
                 {
@@ -197,7 +208,7 @@ export const About: GlobalConfig = {
                   defaultValue: true,
                   admin: {
                     description:
-                      'When enabled, the public download link points directly to this portrait image. Disable it for portraits that must not be downloadable.',
+                      'When enabled, the public download link points to the original portrait image.',
                   },
                 },
               ],

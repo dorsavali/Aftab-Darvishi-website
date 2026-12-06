@@ -9,6 +9,8 @@ export type AboutPortrait = {
   alt: string
   credit?: string | null
   downloadable?: boolean | null
+  downloadSrc: string
+  hasDisplayImage: boolean
   height: number
   id: string
   src: string
@@ -146,7 +148,10 @@ function PortraitGallery({
         {portraits.map((item) => {
           const selected = portrait === item
           const slot = thumbnails.findIndex((thumbnail) => thumbnail.id === item.id)
-          const useOriginal = !item.src.startsWith('/api/media/file/') || originalSources.has(item.id)
+          const unoptimized =
+            item.hasDisplayImage ||
+            !item.src.startsWith('/api/media/file/') ||
+            originalSources.has(item.src)
 
           return (
             <div
@@ -172,13 +177,13 @@ function PortraitGallery({
                 fill
                 loading="eager"
                 onError={() => {
-                  if (!useOriginal) {
-                    setOriginalSources((current) => new Set(current).add(item.id))
+                  if (!unoptimized) {
+                    setOriginalSources((current) => new Set(current).add(item.src))
                   }
                 }}
                 sizes="(min-width: 1024px) 25vw, 100vw"
                 src={item.src}
-                unoptimized={useOriginal}
+                unoptimized={unoptimized}
               />
             </div>
           )
@@ -192,7 +197,7 @@ function PortraitGallery({
         <a
           className="type-overline mt-8 block w-fit underline underline-offset-2 lg:mt-10"
           download
-          href={portrait.src}
+          href={portrait.downloadSrc}
         >
           {downloadLabel}
         </a>

@@ -57,18 +57,23 @@ export default async function AboutPage() {
     })
     .slice(0, 7)
   const portraits = (about.portraits || []).flatMap<AboutPortrait>((item, index) => {
-    const image = typeof item.image === 'object' ? (item.image as Media) : null
-    if (!image?.url) return []
+    const original = typeof item.image === 'object' ? item.image : null
+    if (!original?.url) return []
+
+    const display = typeof item.displayImage === 'object' ? item.displayImage : null
+    const image = display?.url ? display : original
 
     return [
       {
-        alt: image.alt,
+        alt: image.alt || original.alt,
         credit: item.credit,
         downloadable: item.allowDownload,
-        height: image.height || 1200,
-        id: item.id || `${image.id}-${index}`,
-        src: image.url,
-        width: image.width || 960,
+        downloadSrc: original.url,
+        hasDisplayImage: image !== original,
+        height: image.height || original.height || 1200,
+        id: item.id || `${original.id}-${index}`,
+        src: display?.url || original.url,
+        width: image.width || original.width || 960,
       },
     ]
   })

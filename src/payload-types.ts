@@ -520,15 +520,19 @@ export interface About {
          */
         adminLabel?: string | null;
         /**
-         * Displayed in the About portrait gallery. Its alt text comes from the selected Media item.
+         * Used for the download link and shown in the gallery when no display image is selected.
          */
         image: number | Media;
+        /**
+         * Optional smaller version used for both the large portrait and its thumbnail. Use the same crop as the original.
+         */
+        displayImage?: (number | null) | Media;
         /**
          * Caption displayed under the gallery while this portrait is selected, for example “Name · 2025”.
          */
         credit?: string | null;
         /**
-         * When enabled, the public download link points directly to this portrait image. Disable it for portraits that must not be downloadable.
+         * When enabled, the public download link points to the original portrait image.
          */
         allowDownload?: boolean | null;
         id?: string | null;
@@ -642,6 +646,7 @@ export interface AboutSelect<T extends boolean = true> {
     | {
         adminLabel?: T;
         image?: T;
+        displayImage?: T;
         credit?: T;
         allowDownload?: T;
         id?: T;
