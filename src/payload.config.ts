@@ -13,6 +13,7 @@ import { Downloads } from './collections/Downloads'
 import { Media } from './collections/Media'
 import { About } from './globals/About'
 import { Home } from './globals/Home'
+import { Works } from './globals/Works'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -70,7 +71,7 @@ export default buildConfig({
     passwordHashIterations: 100000,
   },
   collections: [Users, Media, Downloads],
-  globals: [Home, About],
+  globals: [Home, About, Works],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

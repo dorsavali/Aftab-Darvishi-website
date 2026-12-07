@@ -11,6 +11,55 @@
   }
 }
 
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.works-desktop-panel::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+  -webkit-appearance: none;
+}
+
+html::-webkit-scrollbar-button,
+body::-webkit-scrollbar-button,
+.works-desktop-panel::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html::-webkit-scrollbar-track,
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-track,
+body::-webkit-scrollbar-corner {
+  -webkit-appearance: none;
+  background-color: #fefefe;
+  border-radius: 0 !important;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  -webkit-appearance: none;
+  background-color: #2a173d;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 0 !important;
+}
+
+.works-desktop-panel::-webkit-scrollbar-track,
+.works-desktop-panel::-webkit-scrollbar-corner {
+  -webkit-appearance: none;
+  background-color: #2a173d;
+  border-radius: 0 !important;
+}
+
+.works-desktop-panel::-webkit-scrollbar-thumb {
+  -webkit-appearance: none;
+  background-color: #fefefe;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 0 !important;
+}
+
 /*
  * Tailwind's hover variants are gated by `(hover: hover)`. Some Windows
  * touch devices report `hover: none` even while a mouse is in use, so keep
@@ -23,6 +72,106 @@
 
 .home-card:is(:hover, :focus-within) .home-card-duotone {
   opacity: 1;
+}
+
+.work-row::after {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  content: '';
+  background: transparent;
+  transition: background-color 200ms ease-out;
+}
+
+.work-row-active::after {
+  background: var(--color-primary-accent);
+}
+
+.work-row-active > span {
+  font-weight: 600;
+}
+
+.works-panel-cover {
+  aspect-ratio: 1;
+}
+
+.works-mobile-panel {
+  grid-template-rows: 0fr;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    grid-template-rows 560ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 260ms ease-out,
+    transform 560ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.works-mobile-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.works-mobile-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.works-desktop-panel {
+  pointer-events: none;
+  transform: translateX(100%);
+  transition: transform 520ms cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+.works-desktop-panel[data-open='true'] {
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.work-video-thumbnail {
+  filter: grayscale(1);
+  opacity: 0.34;
+}
+
+/* Use the desktop layout breakpoint instead of pointer capabilities so the
+ * Figma hover still works on Windows touch + mouse devices. */
+@media (min-width: 64rem) {
+  .work-row:not(.work-row-active):is(:hover, :focus-visible) {
+    color: var(--color-light-accent);
+    padding-right: 6.5rem;
+    transform-origin: left center;
+    transform: scale(0.985);
+  }
+
+  .work-row:not(.work-row-active):is(:hover, :focus-visible)::after {
+    background: var(--color-light-accent);
+  }
+
+  .work-row:not(.work-row-active):is(:hover, :focus-visible) .work-row-preview {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .work-row:not(.work-row-active):is(:hover, :focus-visible) .home-card-duotone {
+    opacity: 1;
+  }
+
+  .work-video-thumbnail:hover,
+  .work-video-thumbnail:focus-visible {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: scale(0.985);
+  }
+}
+
+@media (min-width: 64rem) {
+  .works-panel-cover {
+    aspect-ratio: var(--desktop-cover-ratio);
+  }
 }
 
 .about-richtext > :first-child {
@@ -82,5 +231,53 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .works-filter-enter {
+    animation: works-filter-enter 220ms ease-out both;
+  }
+
+  .work-panel-content {
+    --work-panel-enter-x: 0;
+    --work-panel-enter-y: -8px;
+    animation: work-panel-content-enter 360ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .work-panel-content {
+    --work-panel-enter-x: 16px;
+    --work-panel-enter-y: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-mobile-panel,
+  .works-desktop-panel {
+    transition: none;
+  }
+}
+
+@keyframes works-filter-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes work-panel-content-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--work-panel-enter-x), var(--work-panel-enter-y), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }

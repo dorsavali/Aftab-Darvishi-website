@@ -92,10 +92,12 @@ export interface Config {
   globals: {
     home: Home;
     about: About;
+    works: Work;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
+    works: WorksSelect<false> | WorksSelect<true>;
   };
   locale: null;
   widgets: {
@@ -590,6 +592,110 @@ export interface About {
   createdAt?: string | null;
 }
 /**
+ * All compositions and the content used by the public Works page. Drag the rows to control their fallback order.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "works".
+ */
+export interface Work {
+  id: number;
+  /**
+   * Add works and drag them into the desired fallback order. The public page normally sorts visible works newest first; Display order can override it.
+   */
+  works?:
+    | {
+        /**
+         * Unique lowercase slug, for example “and-the-world-stopped”.
+         */
+        workId: string;
+        title: string;
+        /**
+         * Four-digit year of the work.
+         */
+        year: number;
+        /**
+         * Optional four-digit revision year.
+         */
+        revisedYear?: number | null;
+        category: 'orchestra' | 'ensemble' | 'opera-dance-theatre' | 'film';
+        /**
+         * Display value, for example 15′ or 6′40″.
+         */
+        duration?: string | null;
+        /**
+         * Optional image shown as the row hover preview and the main image in the work panel. Alt text comes from Media.
+         */
+        coverImage?: (number | null) | Media;
+        instrumentation?: string | null;
+        performers?: string | null;
+        commissioner?: string | null;
+        publisher?: string | null;
+        premiereDate?: string | null;
+        premiereVenue?: string | null;
+        /**
+         * Choose whether Request Score opens a publisher page or a pre-filled email composer. Leave the method empty to hide the action.
+         */
+        requestScore?: {
+          method?: ('publisher' | 'email') | null;
+          /**
+           * The external page opened by Request Score.
+           */
+          publisherUrl?: string | null;
+          emailTo?: string | null;
+          /**
+           * Optional. The work title is used when this is blank.
+           */
+          emailSubject?: string | null;
+          /**
+           * Optional pre-filled message for the visitor to review before sending.
+           */
+          emailBody?: string | null;
+        };
+        /**
+         * Choose the embedded player used by the Listen overlay. Leave empty to hide Listen.
+         */
+        linkedRecordingProvider?: ('soundcloud' | 'spotify') | null;
+        /**
+         * The public SoundCloud or Spotify URL opened inside the Listen overlay.
+         */
+        linkedRecording?: string | null;
+        /**
+         * Optional extra action shown in the work panel.
+         */
+        externalLink?: {
+          url?: string | null;
+          buttonName?: string | null;
+        };
+        /**
+         * Add YouTube or Vimeo links, or upload a video file. Drag rows to set their display order.
+         */
+        featuredVideos?:
+          | {
+              source: 'youtube' | 'vimeo' | 'upload';
+              url?: string | null;
+              file?: (number | null) | Media;
+              /**
+               * Required full-colour thumbnail displayed in the work panel. A 16:9 image is recommended.
+               */
+              thumbnail: number | Media;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Optional manual priority. Lower numbers appear first; works without a value remain newest first.
+         */
+        displayOrder?: number | null;
+        /**
+         * Show this work on the public Works page.
+         */
+        visible?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
@@ -664,6 +770,61 @@ export interface AboutSelect<T extends boolean = true> {
         text?: T;
         link?: T;
         newTab?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "works_select".
+ */
+export interface WorksSelect<T extends boolean = true> {
+  works?:
+    | T
+    | {
+        workId?: T;
+        title?: T;
+        year?: T;
+        revisedYear?: T;
+        category?: T;
+        duration?: T;
+        coverImage?: T;
+        instrumentation?: T;
+        performers?: T;
+        commissioner?: T;
+        publisher?: T;
+        premiereDate?: T;
+        premiereVenue?: T;
+        requestScore?:
+          | T
+          | {
+              method?: T;
+              publisherUrl?: T;
+              emailTo?: T;
+              emailSubject?: T;
+              emailBody?: T;
+            };
+        linkedRecordingProvider?: T;
+        linkedRecording?: T;
+        externalLink?:
+          | T
+          | {
+              url?: T;
+              buttonName?: T;
+            };
+        featuredVideos?:
+          | T
+          | {
+              source?: T;
+              url?: T;
+              file?: T;
+              thumbnail?: T;
+              id?: T;
+            };
+        displayOrder?: T;
+        visible?: T;
         id?: T;
       };
   updatedAt?: T;

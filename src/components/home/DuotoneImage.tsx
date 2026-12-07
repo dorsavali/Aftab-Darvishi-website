@@ -6,18 +6,32 @@ import { useCallback, useEffect, useRef } from 'react'
 import { createVideoDuotone } from './video-duotone'
 
 type DuotoneImageProps = {
+  active?: boolean
   alt: string
+  aspectRatio?: string
+  className?: string
   height: number
+  sizes?: string
   src: string
   width: number
 }
 
-export function DuotoneImage({ alt, height, src, width }: DuotoneImageProps) {
+export function DuotoneImage({
+  active = true,
+  alt,
+  aspectRatio,
+  className = 'max-h-[240px] w-full',
+  height,
+  sizes = '(min-width: 1024px) 25vw, 100vw',
+  src,
+  width,
+}: DuotoneImageProps) {
   const imageRef = useRef<HTMLImageElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const rendererRef = useRef<ReturnType<typeof createVideoDuotone>>(null)
 
   const draw = useCallback(() => {
+    if (!active) return
     const image = imageRef.current
     const canvas = canvasRef.current
     if (!image?.complete || !image.naturalWidth || !canvas) return
@@ -36,7 +50,7 @@ export function DuotoneImage({ alt, height, src, width }: DuotoneImageProps) {
       shadow: [96 / 255, 36 / 255, 150 / 255],
     })
     rendererRef.current?.draw(image, image.naturalWidth, image.naturalHeight)
-  }, [])
+  }, [active])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -55,8 +69,8 @@ export function DuotoneImage({ alt, height, src, width }: DuotoneImageProps) {
 
   return (
     <div
-      className="relative max-h-[240px] w-full overflow-hidden bg-primary-accent"
-      style={{ aspectRatio: `${width} / ${height}` }}
+      className={`relative overflow-hidden bg-primary-accent ${className}`}
+      style={{ aspectRatio: aspectRatio || `${width} / ${height}` }}
     >
       <Image
         alt={alt}
@@ -64,7 +78,7 @@ export function DuotoneImage({ alt, height, src, width }: DuotoneImageProps) {
         fill
         onLoad={draw}
         ref={imageRef}
-        sizes="(min-width: 1024px) 25vw, 100vw"
+        sizes={sizes}
         src={src}
         unoptimized
       />
