@@ -37,9 +37,6 @@ function Draggable({
   const drag = useRef<{ pointer: number; x: number; y: number; moved: boolean } | null>(null)
   const suppressClick = useRef(false)
 
-  function desktop() {
-    return window.matchMedia('(min-width: 64rem)').matches
-  }
   function position(x: number, y: number) {
     const node = element.current
     if (!node?.parentElement) return
@@ -82,7 +79,7 @@ function Draggable({
       event.currentTarget.releasePointerCapture(event.pointerId)
   }
   function keyboard(event: KeyboardEvent<HTMLDivElement>) {
-    if (!desktop() || event.target !== event.currentTarget) return
+    if (event.target !== event.currentTarget) return
     const arrows: Record<string, [number, number]> = {
       ArrowLeft: [-1, 0],
       ArrowRight: [1, 0],
@@ -113,10 +110,12 @@ function Draggable({
       }}
       onDragStart={(event) => event.preventDefault()}
       onKeyDown={keyboard}
-      onLostPointerCapture={end}
+      onLostPointerCapture={(event) => {
+        if (event.target === event.currentTarget) end(event)
+      }}
       onPointerCancel={end}
       onPointerDown={(event) => {
-        if (!desktop() || event.button !== 0 || !event.isPrimary) return
+        if (event.button !== 0 || !event.isPrimary) return
         suppressClick.current = false
         drag.current = {
           pointer: event.pointerId,
@@ -141,8 +140,8 @@ export function ContactCollage({ contact }: { contact: ContactData }) {
   return (
     <section aria-label="Contact" className={styles.section}>
       <p className="sr-only" id="contact-drag-help">
-        On desktop, drag to move each item, or focus it and use the arrow keys. Escape resets its
-        position.
+        Drag with a mouse or finger to move each item, or focus it and use the arrow keys. Escape
+        resets its position.
       </p>
       <div className={styles.stage}>
         {contact.landscape && (

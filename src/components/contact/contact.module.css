@@ -95,11 +95,6 @@
     aspect-ratio: 450 / 821;
     max-width: 600px;
   }
-  .item {
-    transform: none;
-    cursor: auto;
-    touch-action: auto;
-  }
   .portrait {
     top: 20.7%;
     left: 36.4%;
