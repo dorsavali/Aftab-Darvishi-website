@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRef } from 'react'
 
-const upcomingPages = ['Discography', 'News']
+const upcomingPages = ['Discography']
 const menuItemClass =
   'block transition-colors duration-[240ms] ease-out [&:is(:hover,:active,:focus-visible)]:text-light-accent motion-reduce:transition-none'
 
@@ -11,7 +11,7 @@ export function SiteMenu({
   currentPage = 'home',
   overVideo,
 }: {
-  currentPage?: 'about' | 'contact' | 'home' | 'works'
+  currentPage?: 'about' | 'contact' | 'home' | 'news' | 'works'
   overVideo: boolean
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -97,6 +97,16 @@ export function SiteMenu({
                 </span>
               </li>
             ))}
+            <li>
+              <Link
+                aria-current={currentPage === 'news' ? 'page' : undefined}
+                className={menuItemClass}
+                href="/news"
+                onClick={closeMenu}
+              >
+                News
+              </Link>
+            </li>
             <li>
               <Link
                 aria-current={currentPage === 'contact' ? 'page' : undefined}

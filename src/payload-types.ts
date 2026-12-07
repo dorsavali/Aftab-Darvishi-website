@@ -94,12 +94,14 @@ export interface Config {
     about: About;
     works: Work;
     contact: Contact;
+    news: News;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
     works: WorksSelect<false> | WorksSelect<true>;
     contact: ContactSelect<false> | ContactSelect<true>;
+    news: NewsSelect<false> | NewsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -714,6 +716,42 @@ export interface Contact {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news".
+ */
+export interface News {
+  id: number;
+  concertsHeading: string;
+  pressHeading: string;
+  concerts?:
+    | {
+        date: string;
+        title: string;
+        performers?: string | null;
+        venue?: string | null;
+        ticket?: {
+          /**
+           * For example Buy Tickets, Event details, or Programme. Each concert has its own button text.
+           */
+          label?: string | null;
+          url?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  press?:
+    | {
+        date: string;
+        image: number | Media;
+        summary: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
@@ -859,6 +897,41 @@ export interface ContactSelect<T extends boolean = true> {
   publisherEmail?: T;
   portraitImage?: T;
   landscapeImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news_select".
+ */
+export interface NewsSelect<T extends boolean = true> {
+  concertsHeading?: T;
+  pressHeading?: T;
+  concerts?:
+    | T
+    | {
+        date?: T;
+        title?: T;
+        performers?: T;
+        venue?: T;
+        ticket?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        id?: T;
+      };
+  press?:
+    | T
+    | {
+        date?: T;
+        image?: T;
+        summary?: T;
+        body?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

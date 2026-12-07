@@ -5,6 +5,33 @@
 @source '../app/(frontend)';
 @source '../components';
 
+/* News panels use composited snapshots so resizing a panel doesn't redraw the
+ * duotone WebGL canvases on every frame. Scope these rules to this interaction. */
+:root[data-news-transition]::view-transition {
+  pointer-events: none;
+}
+
+:root[data-news-transition]::view-transition-old(root),
+:root[data-news-transition]::view-transition-new(root) {
+  animation: none;
+}
+
+:root[data-news-transition]::view-transition-group(news-concerts),
+:root[data-news-transition]::view-transition-group(news-press),
+:root[data-news-transition]::view-transition-group(news-detail) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root[data-news-transition]::view-transition-old(news-concerts),
+:root[data-news-transition]::view-transition-new(news-concerts),
+:root[data-news-transition]::view-transition-old(news-press),
+:root[data-news-transition]::view-transition-new(news-press),
+:root[data-news-transition]::view-transition-old(news-detail),
+:root[data-news-transition]::view-transition-new(news-detail) {
+  animation-duration: 320ms;
+}
+
 @layer base {
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-current;

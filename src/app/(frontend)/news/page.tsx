@@ -1,0 +1,46 @@
+import { getPayload } from 'payload'
+
+import { NewsExplorer, type PressItem } from '@/components/news/NewsExplorer'
+import { SiteHeader } from '@/components/layout/SiteHeader'
+import { SiteFooter } from '@/components/layout/SiteFooter'
+import config from '@/payload.config'
+
+export const dynamic = 'force-dynamic'
+
+export default async function NewsPage() {
+  const payload = await getPayload({ config })
+  const news = await payload.findGlobal({ slug: 'news', depth: 1 })
+  const press = (news.press || []).flatMap<PressItem>((item, index) => {
+    const image = typeof item.image === 'object' ? item.image : null
+    if (!image?.url) return []
+    return [
+      {
+        id: item.id || `press-${index}`,
+        date: item.date,
+        summary: item.summary,
+        body: item.body,
+        image: {
+          src: image.url,
+          alt: image.alt,
+          width: image.width || 1200,
+          height: image.height || 900,
+        },
+      },
+    ]
+  })
+  return (
+    <main className="flex min-h-dvh flex-col bg-white text-primary-accent">
+      <SiteHeader currentPage="news" />
+      <NewsExplorer
+        concerts={(news.concerts || []).map((item, index) => ({
+          ...item,
+          id: item.id || `concert-${index}`,
+        }))}
+        press={press}
+        concertsHeading={news.concertsHeading}
+        pressHeading={news.pressHeading}
+      />
+      <SiteFooter />
+    </main>
+  )
+}

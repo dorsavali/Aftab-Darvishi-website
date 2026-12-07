@@ -12,6 +12,7 @@ import * as migration_20261206_141418_works_global from './20261206_141418_works
 import * as migration_20261206_185645_works_listen_provider from './20261206_185645_works_listen_provider'
 import * as migration_20261206_200356_works_remove_extra_fields from './20261206_200356_works_remove_extra_fields'
 import * as migration_20261207_082350_contact_page from './20261207_082350_contact_page'
+import * as migration_20261207_085953_news_page from './20261207_085953_news_page'
 
 export const migrations = [
   {
@@ -83,5 +84,10 @@ export const migrations = [
     up: migration_20261207_082350_contact_page.up,
     down: migration_20261207_082350_contact_page.down,
     name: '20261207_082350_contact_page',
+  },
+  {
+    up: migration_20261207_085953_news_page.up,
+    down: migration_20261207_085953_news_page.down,
+    name: '20261207_085953_news_page',
   },
 ]
