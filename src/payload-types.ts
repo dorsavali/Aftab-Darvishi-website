@@ -93,11 +93,13 @@ export interface Config {
     home: Home;
     about: About;
     works: Work;
+    contact: Contact;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
     works: WorksSelect<false> | WorksSelect<true>;
+    contact: ContactSelect<false> | ContactSelect<true>;
   };
   locale: null;
   widgets: {
@@ -697,6 +699,21 @@ export interface Work {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact".
+ */
+export interface Contact {
+  id: number;
+  emailLabel: string;
+  email: string;
+  publisherLabel: string;
+  publisherEmail: string;
+  portraitImage?: (number | null) | Media;
+  landscapeImage?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
@@ -827,6 +844,21 @@ export interface WorksSelect<T extends boolean = true> {
         visible?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact_select".
+ */
+export interface ContactSelect<T extends boolean = true> {
+  emailLabel?: T;
+  email?: T;
+  publisherLabel?: T;
+  publisherEmail?: T;
+  portraitImage?: T;
+  landscapeImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

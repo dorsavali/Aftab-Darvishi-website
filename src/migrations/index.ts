@@ -11,6 +11,7 @@ import * as migration_20261206_082609_about_portrait_display_image from './20261
 import * as migration_20261206_141418_works_global from './20261206_141418_works_global'
 import * as migration_20261206_185645_works_listen_provider from './20261206_185645_works_listen_provider'
 import * as migration_20261206_200356_works_remove_extra_fields from './20261206_200356_works_remove_extra_fields'
+import * as migration_20261207_082350_contact_page from './20261207_082350_contact_page'
 
 export const migrations = [
   {
@@ -77,5 +78,10 @@ export const migrations = [
     up: migration_20261206_200356_works_remove_extra_fields.up,
     down: migration_20261206_200356_works_remove_extra_fields.down,
     name: '20261206_200356_works_remove_extra_fields',
+  },
+  {
+    up: migration_20261207_082350_contact_page.up,
+    down: migration_20261207_082350_contact_page.down,
+    name: '20261207_082350_contact_page',
   },
 ]

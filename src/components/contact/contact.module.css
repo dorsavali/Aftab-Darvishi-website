@@ -1,0 +1,141 @@
+.section {
+  flex: 1;
+  padding-top: 96px;
+  padding-bottom: clamp(48px, 6vw, 96px);
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1440px;
+  height: clamp(640px, calc(100dvh - 166px), 1000px);
+  min-height: min(50vw, 720px);
+  margin-inline: auto;
+}
+
+.item {
+  position: absolute;
+  z-index: var(--layer);
+  transform: translate(var(--drag-x, 0px), var(--drag-y, 0px));
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.item[data-dragging='true'] {
+  cursor: grabbing;
+}
+.item:is(:hover, :focus-within) :global(.home-card-duotone) {
+  opacity: 1;
+}
+
+.portrait {
+  top: 16%;
+  left: 50%;
+  width: 22.7%;
+  aspect-ratio: 245 / 351;
+}
+
+.landscape {
+  top: 53.5%;
+  left: 20.2%;
+  width: 35.2%;
+  aspect-ratio: 380 / 244;
+}
+
+.card {
+  width: 21.7%;
+  min-height: 140px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-primary-accent);
+  background: #f9f9f9;
+  color: var(--color-primary-accent);
+  font-family: var(--font-body);
+  transition:
+    background-color 240ms ease-out,
+    color 240ms ease-out;
+}
+
+.card:is(:hover, :focus-within) {
+  background: var(--color-primary-accent);
+  color: var(--color-white);
+}
+
+.card p {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.card a {
+  font-size: 16px;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.email {
+  top: 44.7%;
+  left: 23.5%;
+}
+.publisher {
+  top: 66.3%;
+  left: 58.2%;
+}
+
+@media (max-width: 63.999rem) {
+  .section {
+    padding-top: 0;
+  }
+  .stage {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 450 / 821;
+    max-width: 600px;
+  }
+  .item {
+    transform: none;
+    cursor: auto;
+    touch-action: auto;
+  }
+  .portrait {
+    top: 20.7%;
+    left: 36.4%;
+    width: 57.6%;
+    aspect-ratio: 259 / 357;
+  }
+  .landscape {
+    top: 58.3%;
+    left: 6%;
+    width: 57.6%;
+    aspect-ratio: 259 / 218;
+  }
+  .card {
+    width: 57.6%;
+    min-height: 0;
+    padding: 16px 24px;
+  }
+  .card p {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .card a {
+    font-size: 14px;
+  }
+  .email {
+    top: 29.2%;
+    left: 6%;
+  }
+  .publisher {
+    top: 77.5%;
+    left: 36.4%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
