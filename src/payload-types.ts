@@ -755,7 +755,10 @@ export interface News {
     | {
         date: string;
         image: number | Media;
-        summary: string;
+        summary?: string | null;
+        /**
+         * The closed card automatically shows up to 150 characters of this text, followed by an ellipsis when there is more. Opening the card shows the full text.
+         */
         body: string;
         id?: string | null;
       }[]

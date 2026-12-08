@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import { NewsExplorer, type PressItem } from '@/components/news/NewsExplorer'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { SiteFooter } from '@/components/layout/SiteFooter'
+import { newsSummary } from '@/lib/news-summary'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
@@ -17,7 +18,7 @@ export default async function NewsPage() {
       {
         id: item.id || `press-${index}`,
         date: item.date,
-        summary: item.summary,
+        summary: newsSummary(item.body),
         body: item.body,
         image: {
           src: image.url,

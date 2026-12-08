@@ -173,6 +173,7 @@ export const Home: GlobalConfig = {
                   name: 'text',
                   label: 'Text',
                   type: 'textarea',
+                  maxLength: 250,
                 },
                 {
                   name: 'link',

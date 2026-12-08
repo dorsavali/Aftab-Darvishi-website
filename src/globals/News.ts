@@ -1,4 +1,6 @@
 import type { GlobalConfig } from 'payload'
+import { newsSummary } from '@/lib/news-summary'
+import type { News as NewsData } from '@/payload-types'
 
 const externalUrl = (value: unknown) => {
   if (!value) return true
@@ -15,6 +17,19 @@ export const News: GlobalConfig = {
   slug: 'news',
   label: 'News Page',
   access: { read: () => true },
+  hooks: {
+    beforeValidate: [
+      ({ data }) => {
+        if (data?.press) {
+          data.press = data.press.map((item: NonNullable<NewsData['press']>[number]) => ({
+            ...item,
+            summary: newsSummary(item.body),
+          }))
+        }
+        return data
+      },
+    ],
+  },
   fields: [
     { name: 'concertsHeading', type: 'text', defaultValue: 'Concerts', required: true },
     { name: 'pressHeading', type: 'text', defaultValue: 'Press & Interviews', required: true },
@@ -69,8 +84,17 @@ export const News: GlobalConfig = {
           admin: { date: { pickerAppearance: 'dayOnly' } },
         },
         { name: 'image', type: 'upload', relationTo: 'media', required: true },
-        { name: 'summary', type: 'textarea', required: true },
-        { name: 'body', label: 'Full text', type: 'textarea', required: true },
+        { name: 'summary', type: 'textarea', admin: { hidden: true } },
+        {
+          name: 'body',
+          label: 'Full text',
+          type: 'textarea',
+          required: true,
+          admin: {
+            description:
+              'The closed card automatically shows up to 150 characters of this text, followed by an ellipsis when there is more. Opening the card shows the full text.',
+          },
+        },
       ],
     },
   ],
