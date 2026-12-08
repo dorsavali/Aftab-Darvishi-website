@@ -14,6 +14,8 @@ import * as migration_20261206_200356_works_remove_extra_fields from './20261206
 import * as migration_20261207_082350_contact_page from './20261207_082350_contact_page'
 import * as migration_20261207_085953_news_page from './20261207_085953_news_page'
 import * as migration_20261208_082331_discography_page from './20261208_082331_discography_page'
+import * as migration_20261208_150000_work_request_score_label from './20261208_150000_work_request_score_label'
+import * as migration_20261208_170000_contact_custom_card from './20261208_170000_contact_custom_card'
 
 export const migrations = [
   {
@@ -95,5 +97,15 @@ export const migrations = [
     up: migration_20261208_082331_discography_page.up,
     down: migration_20261208_082331_discography_page.down,
     name: '20261208_082331_discography_page',
+  },
+  {
+    up: migration_20261208_150000_work_request_score_label.up,
+    down: migration_20261208_150000_work_request_score_label.down,
+    name: '20261208_150000_work_request_score_label',
+  },
+  {
+    up: migration_20261208_170000_contact_custom_card.up,
+    down: migration_20261208_170000_contact_custom_card.down,
+    name: '20261208_170000_contact_custom_card',
   },
 ]

@@ -53,17 +53,19 @@ export function AudioCardControls({ disabled, href, onToggle, playback, title }:
           </span>
         </button>
       )}
-      <div className="type-caption min-w-0 text-white">
-        <p>Now Playing:</p>
-        <a
-          className="wrap-break-word underline transition-colors duration-200 hover:text-secondary-accent motion-reduce:transition-none"
-          href={href}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {title || 'Open track'}
-        </a>
-      </div>
+      {title?.trim() && (
+        <div className="type-caption min-w-0 text-white">
+          <p>Now Playing:</p>
+          <a
+            className="wrap-break-word underline transition-colors duration-200 [&:is(:hover,:active,:focus-visible)]:text-light-accent motion-reduce:transition-none"
+            href={href}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {title}
+          </a>
+        </div>
+      )}
     </div>
   )
 }

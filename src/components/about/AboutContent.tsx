@@ -201,10 +201,10 @@ function PortraitGallery({
         })}
       </div>
 
-      {portraits.some((item) => item.credit?.trim()) && (
+      {portrait.credit?.trim() && (
         <p className="type-caption mt-3 min-h-[1lh] text-primary-accent">{portrait.credit}</p>
       )}
-      {portrait.downloadable !== false && (
+      {portrait.downloadable !== false && downloadLabel.trim() && (
         <a
           className="type-overline mt-8 block w-fit underline underline-offset-2 lg:mt-10"
           download
@@ -364,6 +364,8 @@ export function AboutContent({
     }
   }, [activeVideo])
 
+  if (!hasBiography && !hasSidebar && !interviews.length) return null
+
   return (
     <div
       className="relative z-10 min-h-[calc(100dvh-6rem)] bg-white text-primary-accent"
@@ -396,16 +398,18 @@ export function AboutContent({
                   </button>
                 </div>
             )}
-            <section className="col-span-3 min-w-0 lg:col-span-8" aria-label="Biography">
-              <div
-                className="about-richtext about-biography-enter type-caption text-primary-accent"
-                dir={language === 'fa' ? 'rtl' : 'ltr'}
-                key={language}
-                lang={language === 'fa' ? 'fa' : 'en'}
-              >
-                {language === 'fa' ? biographyPersian : biographyEnglish}
-              </div>
-            </section>
+            {hasBiography && (
+              <section className="col-span-3 min-w-0 lg:col-span-8" aria-label="Biography">
+                <div
+                  className="about-richtext about-biography-enter type-caption text-primary-accent"
+                  dir={language === 'fa' ? 'rtl' : 'ltr'}
+                  key={language}
+                  lang={language === 'fa' ? 'fa' : 'en'}
+                >
+                  {language === 'fa' ? biographyPersian : biographyEnglish}
+                </div>
+              </section>
+            )}
 
             {hasSidebar && (
               <aside
@@ -434,7 +438,7 @@ export function AboutContent({
         <Reveal className="px-page-mobile pb-20 lg:px-page-desktop lg:pb-28">
           <section aria-labelledby="about-interviews-heading">
             {interviewsHeading?.trim() && (
-              <h2 className="type-subheading mb-7 lg:mb-14" id="about-interviews-heading">
+              <h2 className="type-subheading mb-3.5 lg:mb-7" id="about-interviews-heading">
                 {interviewsHeading}
               </h2>
             )}

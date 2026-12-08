@@ -12,7 +12,7 @@ function CardLink({ card }: { card: HomeCard }) {
     'type-overline mt-5 inline-block cursor-pointer text-current underline-offset-2 transition-colors duration-200 motion-reduce:transition-none'
   const url = card.link?.url?.trim()
 
-  if (!url) return <span className={className}>{label}</span>
+  if (!url) return null
 
   return (
     <a
@@ -28,7 +28,9 @@ function CardLink({ card }: { card: HomeCard }) {
 
 function Card({ card }: { card: HomeCard }) {
   const image = typeof card.image === 'object' ? (card.image as Media) : null
-  const hasBody = Boolean(card.title?.trim() || card.text?.trim() || card.link?.label?.trim())
+  const hasBody = Boolean(
+    card.title?.trim() || card.text?.trim() || (card.link?.label?.trim() && card.link.url?.trim()),
+  )
 
   return (
     <article className="home-card break-inside-avoid border-2 border-primary-accent bg-white text-primary-accent transition-colors duration-300 ease-out motion-reduce:transition-none">
@@ -71,9 +73,18 @@ function splitIntoColumns(cards: HomeCard[]) {
 }
 
 export function HomeCards({ cards }: { cards: HomeCard[] }) {
-  if (!cards.length) return null
-
-  const visibleCards = cards.slice(0, 8)
+  const visibleCards = cards
+    .filter((card) => {
+      const image = typeof card.image === 'object' ? card.image : null
+      return (
+        image?.url ||
+        card.title?.trim() ||
+        card.text?.trim() ||
+        (card.link?.label?.trim() && card.link.url?.trim())
+      )
+    })
+    .slice(0, 8)
+  if (!visibleCards.length) return null
   const columns = splitIntoColumns(visibleCards)
 
   return (

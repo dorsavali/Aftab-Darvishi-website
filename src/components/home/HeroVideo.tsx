@@ -7,12 +7,14 @@ import { createVideoDuotone } from './video-duotone'
 export function HeroVideo({ src }: { src: string }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const glowRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const video = videoRef.current
     const canvas = canvasRef.current
+    const glow = glowRef.current
     const hero = canvas?.closest<HTMLElement>('[data-home-hero]')
-    if (!video || !canvas || !hero) return
+    if (!video || !canvas || !glow || !hero) return
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const hasVideoFrameCallback = typeof video.requestVideoFrameCallback === 'function'
@@ -32,6 +34,7 @@ export function HeroVideo({ src }: { src: string }) {
     function stopHover() {
       hovering = false
       canvas.removeAttribute('data-active')
+      glow.removeAttribute('data-active')
       cancelFrame()
     }
 
@@ -48,7 +51,11 @@ export function HeroVideo({ src }: { src: string }) {
       if (canvas.height !== height) canvas.height = height
 
       try {
-        renderer ??= createVideoDuotone(canvas)
+        renderer ??= createVideoDuotone(canvas, {
+          contrast: 15,
+          highlight: [245 / 255, 152 / 255, 46 / 255],
+          shadow: [96 / 255, 36 / 255, 150 / 255],
+        })
         if (!renderer) {
           unavailable = true
           stopHover()
@@ -63,6 +70,7 @@ export function HeroVideo({ src }: { src: string }) {
       }
 
       if (!canvas.hasAttribute('data-active')) canvas.setAttribute('data-active', '')
+      if (!glow.hasAttribute('data-active')) glow.setAttribute('data-active', '')
       if (!video.paused) {
         frame = hasVideoFrameCallback
           ? video.requestVideoFrameCallback(drawFrame)
@@ -81,6 +89,8 @@ export function HeroVideo({ src }: { src: string }) {
       const { left, top } = hero.getBoundingClientRect()
       canvas.style.setProperty('--hover-x', `${event.clientX - left}px`)
       canvas.style.setProperty('--hover-y', `${event.clientY - top}px`)
+      glow.style.setProperty('--hover-x', `${event.clientX - left}px`)
+      glow.style.setProperty('--hover-y', `${event.clientY - top}px`)
 
       if (!hovering) {
         hovering = true
@@ -135,6 +145,15 @@ export function HeroVideo({ src }: { src: string }) {
         playsInline
         ref={videoRef}
         src={src}
+      />
+      <div
+        className="absolute inset-0 opacity-0 transition-opacity duration-250 ease-out data-[active]:opacity-100"
+        data-hero-hover-glow
+        ref={glowRef}
+        style={{
+          background:
+            'radial-gradient(circle 13rem at var(--hover-x,-999px) var(--hover-y,-999px), rgb(96 36 150 / 20%) 18%, rgb(96 36 150 / 45%) 55%, transparent 100%)',
+        }}
       />
       <canvas
         className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-250 ease-out [mask-image:radial-gradient(circle_13rem_at_var(--hover-x,-999px)_var(--hover-y,-999px),black_18%,transparent_100%)] data-[active]:opacity-100"

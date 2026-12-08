@@ -9,6 +9,7 @@
   --spacing-page-mobile: 1.5rem;
   --spacing-page-desktop: 4rem;
   --spacing-grid-row: 5.5rem;
+  --spacing-desktop-panel: 509px;
 }
 
 @theme inline {

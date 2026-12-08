@@ -103,16 +103,14 @@
 }
 
 html::-webkit-scrollbar,
-body::-webkit-scrollbar,
-.works-desktop-panel::-webkit-scrollbar {
+body::-webkit-scrollbar {
   width: 15px;
   height: 15px;
   -webkit-appearance: none;
 }
 
 html::-webkit-scrollbar-button,
-body::-webkit-scrollbar-button,
-.works-desktop-panel::-webkit-scrollbar-button {
+body::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
@@ -131,21 +129,6 @@ html::-webkit-scrollbar-thumb,
 body::-webkit-scrollbar-thumb {
   -webkit-appearance: none;
   background-color: #2a173d;
-  background-clip: padding-box;
-  border: 2px solid transparent;
-  border-radius: 0 !important;
-}
-
-.works-desktop-panel::-webkit-scrollbar-track,
-.works-desktop-panel::-webkit-scrollbar-corner {
-  -webkit-appearance: none;
-  background-color: #2a173d;
-  border-radius: 0 !important;
-}
-
-.works-desktop-panel::-webkit-scrollbar-thumb {
-  -webkit-appearance: none;
-  background-color: #fefefe;
   background-clip: padding-box;
   border: 2px solid transparent;
   border-radius: 0 !important;

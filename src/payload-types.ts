@@ -555,7 +555,7 @@ export interface About {
    */
   biographyDownloadLabel?: string | null;
   /**
-   * Optional PDF opened by the “Download Bio” link below the gallery.
+   * Upload or select the biography PDF, then save the About Page to publish its download link below the gallery. Uploading the file alone does not save this selection.
    */
   biographyDownload?: (number | null) | Download;
   /**
@@ -644,6 +644,10 @@ export interface Work {
         requestScore?: {
           method?: ('publisher' | 'email') | null;
           /**
+           * The action name shown on the website, for either method. Leave blank to hide the action.
+           */
+          label?: string | null;
+          /**
            * The external page opened by Request Score.
            */
           publisherUrl?: string | null;
@@ -711,6 +715,13 @@ export interface Contact {
   email: string;
   publisherLabel: string;
   publisherEmail: string;
+  /**
+   * Fill in a title and link to add an extra draggable contact box.
+   */
+  customCard?: {
+    title?: string | null;
+    url?: string | null;
+  };
   portraitImage?: (number | null) | Media;
   landscapeImage?: (number | null) | Media;
   updatedAt?: string | null;
@@ -885,6 +896,7 @@ export interface WorksSelect<T extends boolean = true> {
           | T
           | {
               method?: T;
+              label?: T;
               publisherUrl?: T;
               emailTo?: T;
               emailSubject?: T;
@@ -924,6 +936,12 @@ export interface ContactSelect<T extends boolean = true> {
   email?: T;
   publisherLabel?: T;
   publisherEmail?: T;
+  customCard?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+      };
   portraitImage?: T;
   landscapeImage?: T;
   updatedAt?: T;

@@ -95,27 +95,26 @@ function CollageImage({ active, image }: { active: boolean; image: AboutHeroImag
     })
     if (!renderer) return
 
-    // Crop and resize before uploading the texture. A small WebP can still decode
-    // to tens of megabytes, and the layer only needs pixels at its display size.
+    // Keep the entire source image when preparing its display-sized texture.
     const raster = rasterRef.current ??= document.createElement('canvas')
     if (raster.width !== width) raster.width = width
     if (raster.height !== height) raster.height = height
     const context = raster.getContext('2d')
     if (!context) return
-    const scale = Math.max(width / source.naturalWidth, height / source.naturalHeight)
-    const cropWidth = width / scale
-    const cropHeight = height / scale
+    const scale = Math.min(width / source.naturalWidth, height / source.naturalHeight)
+    const drawWidth = source.naturalWidth * scale
+    const drawHeight = source.naturalHeight * scale
     context.clearRect(0, 0, width, height)
     context.drawImage(
       source,
-      (source.naturalWidth - cropWidth) / 2,
-      (source.naturalHeight - cropHeight) / 2,
-      cropWidth,
-      cropHeight,
       0,
       0,
-      width,
-      height,
+      source.naturalWidth,
+      source.naturalHeight,
+      (width - drawWidth) / 2,
+      (height - drawHeight) / 2,
+      drawWidth,
+      drawHeight,
     )
     canvas.width = width
     canvas.height = height
@@ -155,7 +154,7 @@ function CollageImage({ active, image }: { active: boolean; image: AboutHeroImag
     <>
       <Image
         alt={image.alt}
-        className="object-cover object-center"
+        className="object-contain object-center"
         draggable={false}
         fill
         loading="eager"
@@ -189,6 +188,7 @@ export function AboutHero({
   const frameRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const layerRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const imageSizesRef = useRef(new Map<string, { width: number; height: number }>())
   const dragOffsetsRef = useRef<Array<{ x: number; y: number }>>([])
   const scheduleFrameRef = useRef<(() => void) | null>(null)
   const focusedIndexRef = useRef<number | null>(null)
@@ -424,10 +424,24 @@ export function AboutHero({
       layers = layerRefs.current.flatMap((element, index) => {
         if (!element) return []
         const layout = layouts[index % layouts.length]
-        const layerWidth = (layout.width / 100) * width
-        const height = (layout.height / 100) * startHeight
-        const left = (layout.left / 100) * width
-        const top = (layout.top / 100) * startHeight
+        const image = images[index]
+        const sizeKey = `${image.id}:${image.src}:${image.width}:${image.height}`
+        let size = imageSizesRef.current.get(sizeKey)
+        if (!size) {
+          const scale = Math.min(
+            ((layout.width / 100) * width) / image.width,
+            ((layout.height / 100) * startHeight) / image.height,
+            1,
+          )
+          size = { width: image.width * scale, height: image.height * scale }
+          imageSizesRef.current.set(sizeKey, size)
+        }
+        // Establish each photo's display size once, preserving its source ratio.
+        // Resizing the viewport only repositions photos; it doesn't reshape them.
+        const layerWidth = size.width
+        const height = size.height
+        const left = clamp((layout.left / 100) * width, 0, Math.max(0, width - layerWidth))
+        const top = clamp((layout.top / 100) * startHeight, 0, Math.max(0, startHeight - height))
         element.style.width = `${layerWidth}px`
         element.style.height = `${height}px`
         return [{
@@ -439,6 +453,18 @@ export function AboutHero({
           index,
         }]
       })
+      if (layers.length) {
+        const left = Math.min(...layers.map((layer) => layer.left))
+        const right = Math.max(...layers.map((layer) => layer.left + parseFloat(layer.element.style.width)))
+        const top = Math.min(...layers.map((layer) => layer.top))
+        const bottom = Math.max(...layers.map((layer) => layer.top + parseFloat(layer.element.style.height)))
+        const offsetX = (width - (right - left)) / 2 - left
+        const offsetY = (startHeight - (bottom - top)) / 2 - top
+        for (const layer of layers) {
+          layer.left += offsetX
+          layer.top += offsetY
+        }
+      }
       currentProgress = targetProgress = readProgress()
       released.clear()
       paint(1)
@@ -471,7 +497,7 @@ export function AboutHero({
       window.removeEventListener('resize', measure)
       window.removeEventListener('scroll', onScroll)
     }
-  }, [images.length, reduceMotion])
+  }, [images, reduceMotion])
 
   if (!images.length) {
     return (

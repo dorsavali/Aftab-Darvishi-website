@@ -30,6 +30,7 @@ export default async function ContactPage() {
           email: contact.email,
           publisherLabel: contact.publisherLabel,
           publisherEmail: contact.publisherEmail,
+          customCard: contact.customCard,
           portrait: photo(contact.portraitImage),
           landscape: photo(contact.landscapeImage),
         }}

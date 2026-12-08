@@ -544,7 +544,7 @@ export function WorksExplorer({ works }: { works: WorkItem[] }) {
   }
 
   return (
-    <section className="min-h-dvh flex-1 px-page-mobile pt-[88px] pb-20 lg:px-page-desktop lg:pt-[9.5rem] lg:pb-28">
+    <section className="min-h-dvh flex-1 overflow-x-clip px-page-mobile pt-[88px] pb-20 lg:px-page-desktop lg:pt-[9.5rem] lg:pb-28">
       <div
         aria-hidden={!detailOpen}
         aria-label={activeWork ? 'Selected work' : undefined}
@@ -610,7 +610,7 @@ export function WorksExplorer({ works }: { works: WorkItem[] }) {
           <aside
             aria-hidden={!detailOpen}
             aria-label={activeWork ? 'Selected work' : undefined}
-            className="works-desktop-panel fixed top-24 right-0 z-[5] hidden h-[calc(100dvh-6rem)] w-[509px] overflow-y-auto bg-white pt-12 pb-24 lg:block"
+            className={`works-desktop-panel relative z-[5] hidden w-desktop-panel self-start bg-white lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:-mr-page-desktop lg:-mt-[calc(3rem+22.65px+0.5rem)] lg:block lg:justify-self-end ${activeWork ? 'pb-24' : ''}`}
             data-open={detailOpen && Boolean(activeWork)}
           >
             {activeWork && (

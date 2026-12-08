@@ -148,6 +148,8 @@
 .detail {
   position: sticky;
   top: 143px;
+  width: var(--spacing-desktop-panel);
+  justify-self: end;
   min-width: 0;
   margin-top: -9px;
   padding-bottom: 32px;
@@ -263,6 +265,7 @@
   }
   .row {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
     gap: 16px;
     min-height: 80px;
   }
@@ -319,7 +322,7 @@
   .detailTitle {
     grid-column: 2 / -1;
     grid-row: 1;
-    align-self: center;
+    align-self: start;
     padding: 0;
     font-size: 24px;
     line-height: 32px;

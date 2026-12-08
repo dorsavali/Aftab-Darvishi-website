@@ -310,6 +310,18 @@ export const Works: GlobalConfig = {
                       ],
                     },
                     {
+                      name: 'label',
+                      label: 'Button text',
+                      type: 'text',
+                      defaultValue: 'Request Score',
+                      admin: {
+                        condition: (_data, siblingData) =>
+                          ['publisher', 'email'].includes(siblingData?.method),
+                        description:
+                          'The action name shown on the website, for either method. Leave blank to hide the action.',
+                      },
+                    },
+                    {
                       name: 'publisherUrl',
                       label: 'External URL',
                       type: 'text',

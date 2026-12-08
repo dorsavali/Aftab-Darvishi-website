@@ -84,6 +84,10 @@
   top: 66.3%;
   left: 58.2%;
 }
+.custom {
+  top: 20%;
+  left: 14%;
+}
 
 @media (max-width: 63.999rem) {
   .section {
@@ -108,7 +112,7 @@
     aspect-ratio: 259 / 218;
   }
   .card {
-    width: 57.6%;
+    width: min(88%, max(72%, 256px));
     min-height: 0;
     padding: 16px 24px;
   }
@@ -125,7 +129,12 @@
   }
   .publisher {
     top: 77.5%;
-    left: 36.4%;
+    right: 6%;
+    left: auto;
+  }
+  .custom {
+    top: 48%;
+    left: 6%;
   }
 }
 

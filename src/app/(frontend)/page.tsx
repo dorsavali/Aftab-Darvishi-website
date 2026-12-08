@@ -7,6 +7,7 @@ import { HomeCards } from '@/components/home/HomeCards'
 import { HomeHeader } from '@/components/home/HomeHeader'
 import { HomeSoundCloud } from '@/components/home/HomeSoundCloud'
 import { ScrollCue } from '@/components/home/ScrollCue'
+import { SiteFooter } from '@/components/layout/SiteFooter'
 import { isDirectAudioUrl, isSoundCloudTrack, parseTrackUrl } from '@/lib/track-url'
 import config from '@/payload.config'
 
@@ -79,6 +80,7 @@ export default async function HomePage() {
         </section>
         <HomeCards cards={cards} />
       </div>
+      <SiteFooter />
     </main>
   )
 }

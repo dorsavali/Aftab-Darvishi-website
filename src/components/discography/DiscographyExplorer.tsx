@@ -34,6 +34,11 @@ export function DiscographyExplorer({ albums }: { albums: AlbumItem[] }) {
   const transition = useRef<ViewTransition | null>(null)
   const selected = albums.find((album) => album.id === activeId)
   const visible = albums.filter((album) => category === 'all' || album.category === category)
+  const links = [
+    { label: 'Purchase', url: selected?.purchaseUrl?.trim() },
+    { label: 'Listen on Spotify', url: selected?.spotifyUrl?.trim() },
+    { label: 'Listen on Apple Music', url: selected?.appleMusicUrl?.trim() },
+  ].filter((link) => link.url)
 
   useEffect(() => () => transition.current?.skipTransition(), [])
 
@@ -176,20 +181,15 @@ export function DiscographyExplorer({ albums }: { albums: AlbumItem[] }) {
             <h2 className={styles.detailTitle}>
               {selected.title} ({selected.year})
             </h2>
-            <nav aria-label="Album links" className={styles.links}>
-              {[
-                { label: 'Purchase', url: selected.purchaseUrl },
-                { label: 'Listen on Spotify', url: selected.spotifyUrl },
-                { label: 'Listen on Apple Music', url: selected.appleMusicUrl },
-              ].map(
-                (link) =>
-                  link.url && (
-                    <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                    </a>
-                  ),
-              )}
-            </nav>
+            {links.length > 0 && (
+              <nav aria-label="Album links" className={styles.links}>
+                {links.map((link) => (
+                  <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            )}
             {selected.cover && (
               <div className={styles.cover}>
                 <DuotoneImage
@@ -200,15 +200,15 @@ export function DiscographyExplorer({ albums }: { albums: AlbumItem[] }) {
                 />
               </div>
             )}
-            {(selected.featured || selected.publisher) && (
+            {(selected.featured?.trim() || selected.publisher?.trim()) && (
               <dl className={styles.metadata}>
-                {selected.featured && (
+                {selected.featured?.trim() && (
                   <>
                     <dt>Featured:</dt>
                     <dd>{selected.featured}</dd>
                   </>
                 )}
-                {selected.publisher && (
+                {selected.publisher?.trim() && (
                   <>
                     <dt>Publisher:</dt>
                     <dd>{selected.publisher}</dd>

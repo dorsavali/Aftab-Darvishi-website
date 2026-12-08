@@ -17,6 +17,7 @@ type ContactData = {
   email: string
   publisherLabel: string
   publisherEmail: string
+  customCard?: { title?: string | null; url?: string | null } | null
   portrait: ContactPhoto | null
   landscape: ContactPhoto | null
 }
@@ -137,6 +138,8 @@ function Draggable({
 }
 
 export function ContactCollage({ contact }: { contact: ContactData }) {
+  const customTitle = contact.customCard?.title?.trim()
+  const customUrl = contact.customCard?.url?.trim()
   return (
     <section aria-label="Contact" className={styles.section}>
       <p className="sr-only" id="contact-drag-help">
@@ -154,27 +157,40 @@ export function ContactCollage({ contact }: { contact: ContactData }) {
             <DuotoneImage {...contact.portrait} className="size-full" aspectRatio="auto" />
           </Draggable>
         )}
-        {contact.email && (
+        {contact.email?.trim() && (
           <Draggable
             className={`${styles.card} ${styles.email}`}
             label={contact.emailLabel}
             order={3}
           >
-            <p>{contact.emailLabel}</p>
+            {contact.emailLabel?.trim() && <p>{contact.emailLabel}</p>}
             <a draggable={false} href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
           </Draggable>
         )}
-        {contact.publisherEmail && (
+        {contact.publisherEmail?.trim() && (
           <Draggable
             className={`${styles.card} ${styles.publisher}`}
             label={contact.publisherLabel}
             order={4}
           >
-            <p>{contact.publisherLabel}</p>
+            {contact.publisherLabel?.trim() && <p>{contact.publisherLabel}</p>}
             <a draggable={false} href={`mailto:${contact.publisherEmail}`}>
               {contact.publisherEmail}
+            </a>
+          </Draggable>
+        )}
+        {customTitle && customUrl && (
+          <Draggable className={`${styles.card} ${styles.custom}`} label={customTitle} order={5}>
+            <p>{customTitle}</p>
+            <a
+              draggable={false}
+              href={customUrl}
+              target={/^https?:\/\//i.test(customUrl) ? '_blank' : undefined}
+              rel={/^https?:\/\//i.test(customUrl) ? 'noopener noreferrer' : undefined}
+            >
+              {customUrl}
             </a>
           </Draggable>
         )}

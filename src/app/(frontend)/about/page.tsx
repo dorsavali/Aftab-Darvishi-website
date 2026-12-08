@@ -16,6 +16,16 @@ import { gozaar } from '@/styles/fonts'
 
 export const dynamic = 'force-dynamic'
 
+function hasRichTextContent(node: unknown): boolean {
+  if (!node || typeof node !== 'object') return false
+  if (Array.isArray(node)) return node.some(hasRichTextContent)
+  const value = node as Record<string, unknown>
+  if (typeof value.text === 'string' && value.text.trim()) return true
+  if (value.type === 'upload' && value.value) return true
+  if (value.type === 'horizontalrule') return true
+  return hasRichTextContent(value.root) || hasRichTextContent(value.children)
+}
+
 function youtubeVideoId(value: string | null | undefined) {
   if (!value?.trim()) return null
 
@@ -108,10 +118,7 @@ export default async function AboutPage() {
     return { label, url: file.url }
   }
 
-  const biographyDownload = resolveDownload(
-    about.biographyDownload,
-    about.biographyDownloadLabel?.trim() || 'Download Bio',
-  )
+  const biographyDownload = resolveDownload(about.biographyDownload, about.biographyDownloadLabel)
 
   return (
     <main
@@ -141,17 +148,21 @@ export default async function AboutPage() {
         <AboutContent
           biographyDownload={biographyDownload}
           biographyEnglish={
-            about.biographyEnglish ? <RichText data={about.biographyEnglish} /> : undefined
+            hasRichTextContent(about.biographyEnglish) && about.biographyEnglish ? (
+              <RichText data={about.biographyEnglish} />
+            ) : undefined
           }
           biographyPersian={
-            about.biographyPersian ? <RichText data={about.biographyPersian} /> : undefined
+            hasRichTextContent(about.biographyPersian) && about.biographyPersian ? (
+              <RichText data={about.biographyPersian} />
+            ) : undefined
           }
-          englishLabel={about.englishLabel || 'En'}
+          englishLabel={about.englishLabel}
           interviews={interviews}
           interviewsHeading={about.interviewsHeading}
-          persianLabel={about.persianLabel || 'Fa'}
+          persianLabel={about.persianLabel}
           portraits={portraits}
-          portraitsDownloadLabel={about.portraitsDownloadLabel?.trim() || 'Download Portraits'}
+          portraitsDownloadLabel={about.portraitsDownloadLabel?.trim() || ''}
         />
         <SiteFooter />
       </AboutHero>

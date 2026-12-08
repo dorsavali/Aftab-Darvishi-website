@@ -1,7 +1,7 @@
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 bg-primary-accent px-page-mobile py-12 text-white lg:px-page-desktop lg:py-[1.375rem]">
-      <div className="type-caption flex flex-col items-start gap-y-5 lg:flex-row lg:items-center lg:gap-x-11 lg:gap-y-0">
+    <footer className="relative z-10 bg-primary-accent px-page-mobile py-7 text-white lg:px-page-desktop lg:py-[1.375rem]">
+      <div className="type-caption flex flex-col items-start gap-y-3 lg:flex-row lg:items-center lg:gap-x-11 lg:gap-y-0">
         <div className="flex shrink-0 items-center gap-6 lg:gap-4" aria-label="Social media">
           <a
             aria-label="YouTube"

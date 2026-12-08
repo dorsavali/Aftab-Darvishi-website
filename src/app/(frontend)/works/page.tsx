@@ -23,14 +23,16 @@ function mediaImage(value: number | Media | null | undefined): WorkImage | null 
 
 function requestScoreLink(work: PayloadWork): WorkItem['requestScore'] {
   const request = work.requestScore
+  const label = request?.label?.trim()
+  if (!label) return null
   if (request?.method === 'publisher' && request.publisherUrl?.trim()) {
-    return { href: request.publisherUrl, label: 'Request Score' }
+    return { href: request.publisherUrl, label }
   }
   if (request?.method === 'email' && request.emailTo?.trim()) {
     const subject = request.emailSubject?.trim() || `Score request: ${work.title}`
-    const query = new URLSearchParams({ subject })
-    if (request.emailBody?.trim()) query.set('body', request.emailBody)
-    return { href: `mailto:${request.emailTo}?${query.toString()}`, label: 'Request Score' }
+    let query = `subject=${encodeURIComponent(subject)}`
+    if (request.emailBody?.trim()) query += `&body=${encodeURIComponent(request.emailBody)}`
+    return { href: `mailto:${request.emailTo}?${query}`, label }
   }
   return null
 }

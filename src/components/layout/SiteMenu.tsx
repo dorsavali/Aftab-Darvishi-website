@@ -41,7 +41,7 @@ export function SiteMenu({
 
       <dialog
         aria-label="Site menu"
-        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[52%] min-w-44 max-w-none translate-x-full overflow-y-auto bg-menu px-4 pt-5 pb-8 text-white transition-[translate,display,overlay] transition-discrete duration-[550ms] ease-in-out backdrop:bg-transparent open:translate-x-0 starting:open:translate-x-full motion-reduce:transition-none lg:w-[35%] lg:px-6 lg:pt-8"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[52%] min-w-44 max-w-none translate-x-full overflow-y-auto bg-menu px-4 pt-5 pb-8 text-white transition-[translate,display,overlay] transition-discrete duration-[550ms] ease-in-out backdrop:bg-transparent open:translate-x-0 starting:open:translate-x-full motion-reduce:transition-none lg:w-desktop-panel lg:px-6 lg:pt-8"
         id="site-menu"
         ref={dialog}
       >

@@ -240,7 +240,7 @@ export const About: GlobalConfig = {
               relationTo: 'downloads',
               admin: {
                 description:
-                  'Optional PDF opened by the “Download Bio” link below the gallery.',
+                  'Upload or select the biography PDF, then save the About Page to publish its download link below the gallery. Uploading the file alone does not save this selection.',
                 width: '50%',
               },
             },
