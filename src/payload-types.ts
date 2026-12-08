@@ -95,6 +95,7 @@ export interface Config {
     works: Work;
     contact: Contact;
     news: News;
+    discography: Discography;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
@@ -102,6 +103,7 @@ export interface Config {
     works: WorksSelect<false> | WorksSelect<true>;
     contact: ContactSelect<false> | ContactSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
+    discography: DiscographySelect<false> | DiscographySelect<true>;
   };
   locale: null;
   widgets: {
@@ -752,6 +754,33 @@ export interface News {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "discography".
+ */
+export interface Discography {
+  id: number;
+  /**
+   * Drag albums into order. List and grid views use this same order.
+   */
+  albums?:
+    | {
+        title: string;
+        year: number;
+        artists: string;
+        category: 'solo' | 'collaborative';
+        coverImage: number | Media;
+        featured?: string | null;
+        publisher?: string | null;
+        purchaseUrl?: string | null;
+        spotifyUrl?: string | null;
+        appleMusicUrl?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
@@ -930,6 +959,30 @@ export interface NewsSelect<T extends boolean = true> {
         image?: T;
         summary?: T;
         body?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "discography_select".
+ */
+export interface DiscographySelect<T extends boolean = true> {
+  albums?:
+    | T
+    | {
+        title?: T;
+        year?: T;
+        artists?: T;
+        category?: T;
+        coverImage?: T;
+        featured?: T;
+        publisher?: T;
+        purchaseUrl?: T;
+        spotifyUrl?: T;
+        appleMusicUrl?: T;
         id?: T;
       };
   updatedAt?: T;

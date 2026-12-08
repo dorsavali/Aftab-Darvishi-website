@@ -5,6 +5,70 @@
 @source '../app/(frontend)';
 @source '../components';
 
+:root[data-discography-transition]::view-transition {
+  pointer-events: none;
+}
+:root[data-discography-transition]::view-transition-old(root),
+:root[data-discography-transition]::view-transition-new(root) {
+  animation: none;
+}
+:root[data-discography-transition]::view-transition-group(discography-collection),
+:root[data-discography-transition]::view-transition-group(discography-detail) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+:root[data-discography-transition='close']::view-transition-group(discography-collection),
+:root[data-discography-transition='close']::view-transition-group(discography-detail) {
+  animation-duration: 480ms;
+}
+:root[data-discography-transition]::view-transition-old(discography-collection),
+:root[data-discography-transition]::view-transition-new(discography-collection),
+:root[data-discography-transition]::view-transition-old(discography-detail),
+:root[data-discography-transition]::view-transition-new(discography-detail) {
+  animation-duration: 300ms;
+}
+:root[data-discography-transition]::view-transition-new(discography-detail):only-child {
+  animation-name: discography-panel-in;
+}
+:root[data-discography-transition]::view-transition-old(discography-detail):only-child {
+  animation-name: discography-panel-out;
+  animation-duration: 480ms;
+}
+@keyframes discography-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes discography-panel-out {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+@media (max-width: 63.999rem) {
+  @keyframes discography-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes discography-panel-out {
+    to {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+}
+
 /* News panels use composited snapshots so resizing a panel doesn't redraw the
  * duotone WebGL canvases on every frame. Scope these rules to this interaction. */
 :root[data-news-transition]::view-transition {

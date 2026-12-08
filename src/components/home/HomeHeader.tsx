@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
 import { SiteMenu } from '@/components/layout/SiteMenu'
@@ -47,7 +48,9 @@ export function HomeHeader({ startsOverVideo }: { startsOverVideo: boolean }) {
             : 'text-primary-accent'
         }`}
       >
-        Aftab Darvishi
+        <Link className="cursor-pointer" href="/">
+          Aftab Darvishi
+        </Link>
       </h1>
       <SiteMenu currentPage="home" overVideo={overVideo} />
     </header>

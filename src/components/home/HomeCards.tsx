@@ -9,7 +9,7 @@ function CardLink({ card }: { card: HomeCard }) {
   if (!label) return null
 
   const className =
-    'type-overline mt-5 inline-block text-current underline-offset-2 transition-colors duration-200 motion-reduce:transition-none'
+    'type-overline mt-5 inline-block cursor-pointer text-current underline-offset-2 transition-colors duration-200 motion-reduce:transition-none'
   const url = card.link?.url?.trim()
 
   if (!url) return <span className={className}>{label}</span>
