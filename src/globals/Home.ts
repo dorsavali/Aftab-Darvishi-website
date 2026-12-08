@@ -174,6 +174,11 @@ export const Home: GlobalConfig = {
                   label: 'Text',
                   type: 'textarea',
                   maxLength: 250,
+                  admin: {
+                    components: {
+                      Field: '@/components/admin/HomeCardTextField#HomeCardTextField',
+                    },
+                  },
                 },
                 {
                   name: 'link',
