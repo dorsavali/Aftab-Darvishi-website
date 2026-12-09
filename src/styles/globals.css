@@ -134,6 +134,18 @@ body::-webkit-scrollbar-thumb {
   border-radius: 0 !important;
 }
 
+html:has([data-home-hero]),
+body:has([data-home-hero]) {
+  scrollbar-width: none;
+}
+
+html:has([data-home-hero])::-webkit-scrollbar,
+body:has([data-home-hero])::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /*
  * Tailwind's hover variants are gated by `(hover: hover)`. Some Windows
  * touch devices report `hover: none` even while a mouse is in use, so keep
