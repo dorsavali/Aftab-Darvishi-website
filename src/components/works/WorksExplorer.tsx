@@ -615,22 +615,25 @@ export function WorksExplorer({ works }: { works: WorkItem[] }) {
             ))}
           </ul>
 
-          <aside
-            aria-hidden={!detailOpen}
-            aria-label={activeWork ? 'Selected work' : undefined}
-            className={`works-desktop-panel relative z-[5] hidden w-desktop-panel self-start bg-white lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:-mr-page-desktop lg:-mt-[calc(3rem+22.65px+0.5rem)] lg:block lg:justify-self-end ${activeWork ? 'pb-24' : ''}`}
-            data-open={detailOpen && Boolean(activeWork)}
-          >
-            {activeWork && (
-              <WorkPanel
-                idSuffix="desktop"
-                key={activeWork.id}
-                onOpenRecording={openRecording}
-                onOpenVideo={openVideo}
-                work={activeWork}
-              />
-            )}
-          </aside>
+          <div className="relative z-[5] hidden w-desktop-panel lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:-mr-page-desktop lg:-mt-[calc(3rem+22.65px+0.5rem)] lg:block lg:justify-self-end">
+            <aside
+              aria-hidden={!detailOpen}
+              aria-label={activeWork ? 'Selected work' : undefined}
+              className="works-desktop-panel sticky top-28 w-full bg-white"
+              data-open={detailOpen && Boolean(activeWork)}
+            >
+              {activeWork && (
+                <WorkPanel
+                  idSuffix="desktop"
+                  key={activeWork.id}
+                  onOpenRecording={openRecording}
+                  onOpenVideo={openVideo}
+                  work={activeWork}
+                />
+              )}
+            </aside>
+            {activeWork && <div aria-hidden="true" className="h-24" />}
+          </div>
         </div>
       ) : (
         <p className="type-body mt-12 text-primary-accent/65">
