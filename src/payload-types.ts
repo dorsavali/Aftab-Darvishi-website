@@ -632,6 +632,14 @@ export interface Work {
          * Optional image shown as the row hover preview and the main image in the work panel. Alt text comes from Media.
          */
         coverImage?: (number | null) | Media;
+        /**
+         * Editable title for this work’s optional text section.
+         */
+        programNoteTitle?: string | null;
+        /**
+         * Optional plain text displayed immediately after the cover and before the work metadata. Leave empty to hide the section.
+         */
+        programNote?: string | null;
         instrumentation?: string | null;
         performers?: string | null;
         commissioner?: string | null;
@@ -889,6 +897,8 @@ export interface WorksSelect<T extends boolean = true> {
         category?: T;
         duration?: T;
         coverImage?: T;
+        programNoteTitle?: T;
+        programNote?: T;
         instrumentation?: T;
         performers?: T;
         commissioner?: T;

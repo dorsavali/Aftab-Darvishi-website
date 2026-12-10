@@ -72,6 +72,9 @@ function serializeWork(work: PayloadWork, index: number): WorkItem {
     performers: work.performers,
     premiereDate: work.premiereDate,
     premiereVenue: work.premiereVenue,
+    programNote: work.programNote?.trim()
+      ? { title: work.programNoteTitle?.trim(), text: work.programNote }
+      : null,
     publisher: work.publisher,
     requestScore: requestScoreLink(work),
     revisedYear: work.revisedYear,

@@ -236,6 +236,31 @@ export const Works: GlobalConfig = {
                   },
                 },
                 {
+                  type: 'collapsible',
+                  label: 'Program note / additional text',
+                  fields: [
+                    {
+                      name: 'programNoteTitle',
+                      label: 'Section title',
+                      type: 'text',
+                      defaultValue: 'Program note',
+                      admin: {
+                        description: 'Editable title for this work’s optional text section.',
+                      },
+                    },
+                    {
+                      name: 'programNote',
+                      label: 'Text',
+                      type: 'textarea',
+                      admin: {
+                        rows: 8,
+                        description:
+                          'Optional plain text displayed immediately after the cover and before the work metadata. Leave empty to hide the section.',
+                      },
+                    },
+                  ],
+                },
+                {
                   type: 'row',
                   fields: [
                     {

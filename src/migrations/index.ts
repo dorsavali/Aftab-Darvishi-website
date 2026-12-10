@@ -16,6 +16,7 @@ import * as migration_20261207_085953_news_page from './20261207_085953_news_pag
 import * as migration_20261208_082331_discography_page from './20261208_082331_discography_page'
 import * as migration_20261208_150000_work_request_score_label from './20261208_150000_work_request_score_label'
 import * as migration_20261208_170000_contact_custom_card from './20261208_170000_contact_custom_card'
+import * as migration_20261210_080000_work_program_note from './20261210_080000_work_program_note'
 
 export const migrations = [
   {
@@ -107,5 +108,10 @@ export const migrations = [
     up: migration_20261208_170000_contact_custom_card.up,
     down: migration_20261208_170000_contact_custom_card.down,
     name: '20261208_170000_contact_custom_card',
+  },
+  {
+    up: migration_20261210_080000_work_program_note.up,
+    down: migration_20261210_080000_work_program_note.down,
+    name: '20261210_080000_work_program_note',
   },
 ]

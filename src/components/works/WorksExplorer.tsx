@@ -37,6 +37,7 @@ export type WorkItem = {
   performers?: string | null
   premiereDate?: string | null
   premiereVenue?: string | null
+  programNote?: { title?: string | null; text: string } | null
   publisher?: string | null
   requestScore?: { href: string; label: string } | null
   revisedYear?: number | null
@@ -355,6 +356,13 @@ function WorkPanel({
           </div>
         )}
       </div>
+
+      {work.programNote?.text.trim() && (
+        <section className="type-caption mt-7 lg:mt-8 lg:pr-page-desktop">
+          {work.programNote.title && <h3 className="mb-2 font-medium">{work.programNote.title}</h3>}
+          <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{work.programNote.text}</p>
+        </section>
+      )}
 
       {metadata.length > 0 && (
         <dl className="type-caption mt-7 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-5 gap-y-2 lg:mt-8">
