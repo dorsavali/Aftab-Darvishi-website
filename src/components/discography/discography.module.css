@@ -145,14 +145,23 @@
   width: calc(6 * var(--grid-unit) - 24px);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.detail {
-  position: sticky;
-  top: 143px;
+.detailTrack {
+  align-self: stretch;
   width: var(--spacing-desktop-panel);
   justify-self: end;
   min-width: 0;
   margin-top: -9px;
-  padding-bottom: 32px;
+}
+.detailTrack::after {
+  content: '';
+  display: block;
+  height: 96px;
+}
+.detail {
+  position: sticky;
+  top: 112px;
+  width: 100%;
+  min-width: 0;
   view-transition-name: discography-detail;
 }
 .detailContent {
@@ -307,6 +316,12 @@
   }
   .tile[data-active='true'] :global(.home-card-duotone) {
     opacity: 1;
+  }
+  .detailTrack {
+    display: contents;
+  }
+  .detailTrack::after {
+    display: none;
   }
   .detail {
     order: -1;

@@ -172,52 +172,54 @@ export function DiscographyExplorer({ albums }: { albums: AlbumItem[] }) {
         </div>
       </div>
       {selected && (
-        <aside
-          className={styles.detail}
-          id="album-details"
-          aria-label={`${selected.title} details`}
-        >
-          <article className={styles.detailContent} key={selected.id}>
-            <h2 className={styles.detailTitle}>
-              {selected.title} ({selected.year})
-            </h2>
-            {links.length > 0 && (
-              <nav aria-label="Album links" className={styles.links}>
-                {links.map((link) => (
-                  <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer">
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            )}
-            {selected.cover && (
-              <div className={styles.cover}>
-                <DuotoneImage
-                  {...selected.cover}
-                  className="w-full"
-                  aspectRatio="1"
-                  sizes="(min-width: 1024px) 36vw, 33vw"
-                />
-              </div>
-            )}
-            {(selected.featured?.trim() || selected.publisher?.trim()) && (
-              <dl className={styles.metadata}>
-                {selected.featured?.trim() && (
-                  <>
-                    <dt>Featured:</dt>
-                    <dd>{selected.featured}</dd>
-                  </>
-                )}
-                {selected.publisher?.trim() && (
-                  <>
-                    <dt>Publisher:</dt>
-                    <dd>{selected.publisher}</dd>
-                  </>
-                )}
-              </dl>
-            )}
-          </article>
-        </aside>
+        <div className={styles.detailTrack}>
+          <aside
+            className={styles.detail}
+            id="album-details"
+            aria-label={`${selected.title} details`}
+          >
+            <article className={styles.detailContent} key={selected.id}>
+              <h2 className={styles.detailTitle}>
+                {selected.title} ({selected.year})
+              </h2>
+              {links.length > 0 && (
+                <nav aria-label="Album links" className={styles.links}>
+                  {links.map((link) => (
+                    <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  ))}
+                </nav>
+              )}
+              {selected.cover && (
+                <div className={styles.cover}>
+                  <DuotoneImage
+                    {...selected.cover}
+                    className="w-full"
+                    aspectRatio="1"
+                    sizes="(min-width: 1024px) 36vw, 33vw"
+                  />
+                </div>
+              )}
+              {(selected.featured?.trim() || selected.publisher?.trim()) && (
+                <dl className={styles.metadata}>
+                  {selected.featured?.trim() && (
+                    <>
+                      <dt>Featured:</dt>
+                      <dd>{selected.featured}</dd>
+                    </>
+                  )}
+                  {selected.publisher?.trim() && (
+                    <>
+                      <dt>Publisher:</dt>
+                      <dd>{selected.publisher}</dd>
+                    </>
+                  )}
+                </dl>
+              )}
+            </article>
+          </aside>
+        </div>
       )}
     </section>
   )
