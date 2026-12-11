@@ -29,9 +29,15 @@ function requestScoreLink(work: PayloadWork): WorkItem['requestScore'] {
     return { href: request.publisherUrl, label }
   }
   if (request?.method === 'email' && request.emailTo?.trim()) {
-    const subject = request.emailSubject?.trim() || `Score request: ${work.title}`
-    let query = `subject=${encodeURIComponent(subject)}`
-    if (request.emailBody?.trim()) query += `&body=${encodeURIComponent(request.emailBody)}`
+    const subject = (request.emailSubject?.trim() || 'Score request: [Title]').replaceAll(
+      '[Title]',
+      () => work.title,
+    )
+    const body = (
+      request.emailBody?.trim() ||
+      'Hello,\n\nI would like to request the score for [Title]\n\nRegards,'
+    ).replaceAll('[Title]', () => work.title)
+    const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     return { href: `mailto:${request.emailTo}?${query}`, label }
   }
   return null

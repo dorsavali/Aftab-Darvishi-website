@@ -661,11 +661,11 @@ export interface Work {
           publisherUrl?: string | null;
           emailTo?: string | null;
           /**
-           * Optional. The work title is used when this is blank.
+           * Optional. Use [Title] to insert the work title. Defaults to Score request: [Title].
            */
           emailSubject?: string | null;
           /**
-           * Optional pre-filled message for the visitor to review before sending.
+           * Use [Title] to insert the work title automatically. When blank, the message is: Hello, / I would like to request the score for [Title] / Regards, (with blank lines between paragraphs).
            */
           emailBody?: string | null;
         };

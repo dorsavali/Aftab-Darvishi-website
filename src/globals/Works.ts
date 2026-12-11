@@ -1,5 +1,8 @@
 import type { GlobalConfig, Validate } from 'payload'
 
+const defaultScoreSubject = 'Score request: [Title]'
+const defaultScoreBody = 'Hello,\n\nI would like to request the score for [Title]\n\nRegards,'
+
 const workCategories = [
   { label: 'Orchestra', value: 'orchestra' },
   { label: 'Ensemble', value: 'ensemble' },
@@ -373,9 +376,16 @@ export const Works: GlobalConfig = {
                           name: 'emailSubject',
                           label: 'Email subject',
                           type: 'text',
+                          defaultValue: () => defaultScoreSubject,
+                          hooks: {
+                            afterRead: [
+                              ({ value }) => (value?.trim() ? value : defaultScoreSubject),
+                            ],
+                          },
                           admin: {
                             condition: (_data, siblingData) => siblingData?.method === 'email',
-                            description: 'Optional. The work title is used when this is blank.',
+                            description:
+                              'Optional. Use [Title] to insert the work title. Defaults to Score request: [Title].',
                             width: '50%',
                           },
                         },
@@ -385,10 +395,14 @@ export const Works: GlobalConfig = {
                       name: 'emailBody',
                       label: 'Email body',
                       type: 'textarea',
+                      defaultValue: () => defaultScoreBody,
+                      hooks: {
+                        afterRead: [({ value }) => (value?.trim() ? value : defaultScoreBody)],
+                      },
                       admin: {
                         condition: (_data, siblingData) => siblingData?.method === 'email',
                         description:
-                          'Optional pre-filled message for the visitor to review before sending.',
+                          'Use [Title] to insert the work title automatically. When blank, the message is: Hello, / I would like to request the score for [Title] / Regards, (with blank lines between paragraphs).',
                         rows: 6,
                       },
                     },

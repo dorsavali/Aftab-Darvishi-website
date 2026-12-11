@@ -1,8 +1,10 @@
 import localFont from 'next/font/local'
 
 export const gozaar = localFont({
-  src: './gozaar-regular.ttf',
-  weight: '400',
+  src: [
+    { path: './gozaar/Gozaar-Regular.woff2', style: 'normal', weight: '400' },
+    { path: './gozaar/Gozaar-Bold.woff2', style: 'normal', weight: '700' },
+  ],
   variable: '--font-gozaar',
   display: 'swap',
   preload: false,
