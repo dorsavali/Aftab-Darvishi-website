@@ -4,6 +4,13 @@ import { DiscographyExplorer, type AlbumItem } from '@/components/discography/Di
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import config from '@/payload.config'
+import { pageMetadata } from '@/lib/page-metadata'
+
+export const metadata = pageMetadata(
+  'Discography',
+  'Discover albums and recordings featuring the music of Aftab Darvishi, with solo and collaborative releases, listening links and purchase information.',
+  '/discography',
+)
 
 export const dynamic = 'force-dynamic'
 

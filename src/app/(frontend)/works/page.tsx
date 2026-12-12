@@ -5,6 +5,13 @@ import { SiteHeader } from '@/components/layout/SiteHeader'
 import { type WorkImage, type WorkItem, WorksExplorer } from '@/components/works/WorksExplorer'
 import type { Media, Work } from '@/payload-types'
 import config from '@/payload.config'
+import { pageMetadata } from '@/lib/page-metadata'
+
+export const metadata = pageMetadata(
+  'Works',
+  'Explore compositions by Aftab Darvishi for orchestra, ensemble, opera, dance, theatre and film. Listen to recordings and request scores.',
+  '/works',
+)
 
 export const dynamic = 'force-dynamic'
 

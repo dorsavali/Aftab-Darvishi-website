@@ -13,6 +13,13 @@ import { SiteHeader } from '@/components/layout/SiteHeader'
 import type { Download, Media } from '@/payload-types'
 import config from '@/payload.config'
 import { gozaar } from '@/styles/fonts'
+import { pageMetadata } from '@/lib/page-metadata'
+
+export const metadata = pageMetadata(
+  'About',
+  'Read composer Aftab Darvishi’s biography in English and Persian. Explore portraits, interviews and downloadable biography materials.',
+  '/about',
+)
 
 export const dynamic = 'force-dynamic'
 

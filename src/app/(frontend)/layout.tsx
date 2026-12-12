@@ -1,11 +1,21 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import type { ReactNode } from 'react'
 
 import { inclusiveSans, literata } from '@/styles/fonts'
 import '@/styles/globals.css'
 
-export const metadata: Metadata = {
-  title: 'Aftab Darvishi',
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers()
+  const host = requestHeaders.get('host') || 'localhost:3000'
+  const protocol = host.startsWith('localhost') || host.startsWith('127.0.0.1') ? 'http' : 'https'
+
+  return {
+    metadataBase: new URL(`${protocol}://${host}`),
+    title: 'Aftab Darvishi | Composer',
+    applicationName: 'Aftab Darvishi',
+    authors: [{ name: 'Aftab Darvishi' }],
+  }
 }
 
 export default function FrontendLayout({ children }: { children: ReactNode }) {

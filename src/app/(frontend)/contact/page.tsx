@@ -5,6 +5,13 @@ import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import type { Media } from '@/payload-types'
 import config from '@/payload.config'
+import { pageMetadata } from '@/lib/page-metadata'
+
+export const metadata = pageMetadata(
+  'Contact',
+  'Get in touch with composer Aftab Darvishi or contact her publisher for enquiries about her music and scores.',
+  '/contact',
+)
 
 export const dynamic = 'force-dynamic'
 

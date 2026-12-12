@@ -5,6 +5,13 @@ import { SiteHeader } from '@/components/layout/SiteHeader'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { newsSummary } from '@/lib/news-summary'
 import config from '@/payload.config'
+import { pageMetadata } from '@/lib/page-metadata'
+
+export const metadata = pageMetadata(
+  'News',
+  'Follow Aftab Darvishi’s concerts and performances, browse past events, and explore the latest press coverage and interviews.',
+  '/news',
+)
 
 export const dynamic = 'force-dynamic'
 

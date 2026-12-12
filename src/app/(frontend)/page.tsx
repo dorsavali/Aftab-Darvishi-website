@@ -10,6 +10,13 @@ import { ScrollCue } from '@/components/home/ScrollCue'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { isDirectAudioUrl, isSoundCloudTrack, parseTrackUrl } from '@/lib/track-url'
 import config from '@/payload.config'
+import { pageMetadata } from '@/lib/page-metadata'
+
+export const metadata = pageMetadata(
+  '',
+  'Discover the music of composer Aftab Darvishi. Explore her works, recordings, upcoming concerts, latest news and interviews.',
+  '/',
+)
 
 export const dynamic = 'force-dynamic'
 
