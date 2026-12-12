@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { createPortal } from 'react-dom'
 import type { CSSProperties } from 'react'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { DuotoneImage } from '@/components/home/DuotoneImage'
 
@@ -445,8 +445,21 @@ function WorkRow({
         <span className="hidden text-center font-body text-lg leading-none font-normal tracking-[0.1px] not-italic lg:col-start-4 lg:block">
           {work.year}
         </span>
-        <span className="text-base leading-6 lg:col-start-6 lg:text-center lg:text-lg lg:leading-none lg:tracking-[0.1px]">
-          {categoryLabels[work.category]}
+        <span
+          className={`text-base leading-6 lg:col-start-6 lg:text-center lg:text-lg lg:leading-none lg:tracking-[0.1px] ${work.category === 'opera-dance-theatre' ? 'min-w-0 lg:min-w-auto' : ''}`}
+        >
+          {work.category === 'opera-dance-theatre'
+            ? categoryLabels[work.category].split('/').map((part, index) => (
+                <Fragment key={part}>
+                  {index > 0 && (
+                    <>
+                      /<wbr className="lg:hidden" />
+                    </>
+                  )}
+                  {part}
+                </Fragment>
+              ))
+            : categoryLabels[work.category]}
         </span>
         <span className="hidden text-right font-body text-base leading-7 font-normal tracking-[0.1px] not-italic lg:col-start-8 lg:block lg:text-lg lg:leading-none">
           {work.duration}
