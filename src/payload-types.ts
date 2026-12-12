@@ -768,6 +768,13 @@ export interface News {
          * The closed card automatically shows up to 150 characters of this text, followed by an ellipsis when there is more. Opening the card shows the full text.
          */
         body: string;
+        /**
+         * Optional. Shown only when this news item is open.
+         */
+        link?: {
+          label?: string | null;
+          url?: string | null;
+        };
         id?: string | null;
       }[]
     | null;
@@ -990,6 +997,12 @@ export interface NewsSelect<T extends boolean = true> {
         image?: T;
         summary?: T;
         body?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
         id?: T;
       };
   updatedAt?: T;

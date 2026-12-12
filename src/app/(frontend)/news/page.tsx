@@ -27,6 +27,10 @@ export default async function NewsPage() {
         date: item.date,
         summary: newsSummary(item.body),
         body: item.body,
+        link:
+          item.link?.label?.trim() && item.link.url?.trim()
+            ? { label: item.link.label.trim(), url: item.link.url.trim() }
+            : null,
         image: {
           src: image.url,
           alt: image.alt,

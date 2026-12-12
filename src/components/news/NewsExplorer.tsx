@@ -22,6 +22,7 @@ export type PressItem = {
   summary: string
   body: string
   image: ContactPhoto
+  link?: { label: string; url: string } | null
 }
 
 function dateLabel(date: string, short = false) {
@@ -173,6 +174,16 @@ export function NewsExplorer({
           />
         </div>
         {selected.body?.trim() && <p className={styles.fullText}>{selected.body}</p>}
+        {selected.link?.label.trim() && selected.link.url.trim() && (
+          <a
+            className="type-overline mt-5 inline-block cursor-pointer text-current underline-offset-2 transition-colors duration-200 hover:text-light-accent focus-visible:text-light-accent motion-reduce:transition-none"
+            href={selected.link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {selected.link.label}
+          </a>
+        )}
       </article>
     )
   }

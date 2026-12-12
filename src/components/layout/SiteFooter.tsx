@@ -10,11 +10,7 @@ export function SiteFooter() {
             rel="noreferrer"
             target="_blank"
           >
-            <svg
-              aria-hidden="true"
-              className="h-[35px] w-12 lg:h-[18px] lg:w-[26px]"
-              viewBox="0 0 26 18"
-            >
+            <svg aria-hidden="true" className="size-8 lg:h-[18px] lg:w-[26px]" viewBox="0 0 26 18">
               <path
                 d="M25.43 2.82A3.22 3.22 0 0 0 23.17.55C21.17 0 13 0 13 0S4.83 0 2.83.55A3.22 3.22 0 0 0 .57 2.82C0 4.82 0 9 0 9s0 4.18.57 6.18a3.22 3.22 0 0 0 2.26 2.27C4.83 18 13 18 13 18s8.17 0 10.17-.55a3.22 3.22 0 0 0 2.26-2.27C26 13.18 26 9 26 9s0-4.18-.57-6.18ZM10.4 12.86V5.14L17.15 9l-6.75 3.86Z"
                 fill="currentColor"
@@ -53,7 +49,7 @@ export function SiteFooter() {
           <span>Designed By</span>
           <a
             className="underline underline-offset-2 transition-colors duration-200 hover:text-secondary-accent"
-            href="https://no-land.studio"
+            href="https://no-land.nl/"
             rel="noreferrer"
             target="_blank"
           >

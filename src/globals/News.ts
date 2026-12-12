@@ -95,6 +95,22 @@ export const News: GlobalConfig = {
               'The closed card automatically shows up to 150 characters of this text, followed by an ellipsis when there is more. Opening the card shows the full text.',
           },
         },
+        {
+          name: 'link',
+          label: 'Link at the end of the full text',
+          type: 'group',
+          admin: { description: 'Optional. Shown only when this news item is open.' },
+          fields: [
+            { name: 'label', label: 'Link label', type: 'text' },
+            { name: 'url', label: 'URL', type: 'text', validate: externalUrl },
+          ],
+          validate: (value: unknown) => {
+            const link = value as { label?: string; url?: string } | undefined
+            if (Boolean(link?.label?.trim()) !== Boolean(link?.url?.trim()))
+              return 'Fill both link label and URL, or leave both empty.'
+            return true
+          },
+        },
       ],
     },
   ],
