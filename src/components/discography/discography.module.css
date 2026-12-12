@@ -295,8 +295,8 @@
   }
   .artists {
     grid-column: 2;
-    justify-self: end;
-    text-align: right;
+    justify-self: start;
+    text-align: left;
     max-width: 140px;
     font-size: 14px;
     line-height: 16px;

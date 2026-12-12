@@ -427,7 +427,7 @@ function WorkRow({
         aria-controls={
           expanded ? `work-panel-mobile-${work.id} work-panel-desktop-${work.id}` : undefined
         }
-        className={`work-row group relative grid w-full cursor-pointer grid-cols-[minmax(0,1.35fr)_minmax(5.5rem,0.8fr)_4.25rem] items-start gap-x-3 border-b border-transparent py-5 text-left transition-[color,opacity,transform,font-weight,padding] duration-200 ease-out motion-reduce:transition-none lg:h-[70px] lg:grid-cols-8 lg:items-center lg:gap-x-6 lg:py-0 ${
+        className={`work-row group relative grid min-h-20 w-full cursor-pointer grid-cols-[minmax(0,1.35fr)_minmax(5.5rem,0.8fr)] items-start gap-x-4 border-b border-transparent text-left transition-[color,opacity,transform,font-weight,padding] duration-200 ease-out motion-reduce:transition-none lg:h-[70px] lg:min-h-0 lg:grid-cols-8 lg:items-center lg:gap-x-6 lg:py-0 ${
           active ? 'work-row-active text-primary-accent' : 'text-primary-accent'
         } ${dimmed ? 'opacity-30 hover:opacity-70 focus-visible:opacity-70' : 'opacity-100'}`}
         onClick={() => onSelect(work.id)}
@@ -438,17 +438,17 @@ function WorkRow({
       >
         <span className="font-heading text-base leading-6 font-medium lg:col-span-3 lg:col-start-1 lg:text-xl lg:leading-[32.36px]">
           {work.title}
-          <span className="mt-1 block font-heading text-xs leading-4 font-normal italic lg:hidden">
+          <span className="mt-2 block font-heading text-xs leading-4 font-normal italic lg:hidden">
             {work.year}
           </span>
         </span>
         <span className="hidden text-center font-body text-lg leading-none font-normal tracking-[0.1px] not-italic lg:col-start-4 lg:block">
           {work.year}
         </span>
-        <span className="text-base leading-7 lg:col-start-6 lg:text-center lg:text-lg lg:leading-none lg:tracking-[0.1px]">
+        <span className="text-base leading-6 lg:col-start-6 lg:text-center lg:text-lg lg:leading-none lg:tracking-[0.1px]">
           {categoryLabels[work.category]}
         </span>
-        <span className="text-right font-body text-base leading-7 font-normal tracking-[0.1px] not-italic lg:col-start-8 lg:text-lg lg:leading-none">
+        <span className="hidden text-right font-body text-base leading-7 font-normal tracking-[0.1px] not-italic lg:col-start-8 lg:block lg:text-lg lg:leading-none">
           {work.duration}
         </span>
         <span className="absolute right-0 bottom-0 hidden size-20 lg:block" aria-hidden="true">
@@ -508,6 +508,14 @@ export function WorksExplorer({ works }: { works: WorkItem[] }) {
 
     setActiveId(id)
     setDetailOpen(true)
+    if (window.matchMedia('(max-width: 63.999rem)').matches) {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+      })
+    }
   }
 
   function openRecording(work: WorkItem, opener: HTMLButtonElement) {
@@ -552,7 +560,9 @@ export function WorksExplorer({ works }: { works: WorkItem[] }) {
   }
 
   return (
-    <section className="min-h-dvh flex-1 overflow-x-clip px-page-mobile pt-[88px] pb-20 lg:px-page-desktop lg:pt-[9.5rem] lg:pb-28">
+    <section
+      className={`min-h-dvh flex-1 overflow-x-clip px-page-mobile pb-16 lg:px-page-desktop lg:pt-[9.5rem] lg:pb-28 ${detailOpen ? 'pt-[88px]' : 'pt-28'}`}
+    >
       <div
         aria-hidden={!detailOpen}
         aria-label={activeWork ? 'Selected work' : undefined}
@@ -561,7 +571,7 @@ export function WorksExplorer({ works }: { works: WorkItem[] }) {
         role={activeWork ? 'complementary' : undefined}
       >
         <div className="works-mobile-panel-inner">
-          <div className="pt-8 pb-7">
+          <div className="pt-8 pb-6">
             {activeWork && (
               <WorkPanel
                 idSuffix="mobile"
@@ -575,13 +585,13 @@ export function WorksExplorer({ works }: { works: WorkItem[] }) {
         </div>
       </div>
 
-      <nav aria-label="Filter works by category" className="overflow-x-auto">
-        <ul className="flex w-fit min-w-max items-center gap-[41px]">
+      <nav aria-label="Filter works by category" className="overflow-x-auto pb-0.5 lg:pb-0">
+        <ul className="flex w-fit min-w-max items-center gap-6 lg:gap-[41px]">
           {categoryOptions.map((option) => (
-            <li key={option.value}>
+            <li className="flex lg:block" key={option.value}>
               <button
                 aria-pressed={category === option.value}
-                className="cursor-pointer font-body text-sm leading-[22.65px] font-medium tracking-normal text-primary-accent not-italic transition-colors duration-150 hover:text-light-accent aria-pressed:italic"
+                className="cursor-pointer font-body text-sm leading-[18px] font-medium tracking-normal text-primary-accent not-italic transition-colors duration-150 hover:text-light-accent aria-pressed:italic lg:leading-[22.65px]"
                 onClick={() => selectCategory(option.value)}
                 type="button"
               >
@@ -593,7 +603,7 @@ export function WorksExplorer({ works }: { works: WorkItem[] }) {
       </nav>
 
       {filteredWorks.length > 0 ? (
-        <div className="site-grid relative mt-12">
+        <div className="site-grid relative mt-[calc(3.5rem-2px)] lg:mt-12">
           <ul
             aria-label="Works"
             className={`works-filter-enter col-span-3 flex min-w-0 flex-col gap-[37px] transition-[width] duration-[520ms] [transition-timing-function:cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none lg:col-span-8 lg:col-start-1 ${
@@ -636,7 +646,7 @@ export function WorksExplorer({ works }: { works: WorkItem[] }) {
           </div>
         </div>
       ) : (
-        <p className="type-body mt-12 text-primary-accent/65">
+        <p className="type-body mt-[calc(3.5rem-2px)] text-primary-accent/65 lg:mt-12">
           {works.length ? 'No works in this category.' : 'No works have been published yet.'}
         </p>
       )}
