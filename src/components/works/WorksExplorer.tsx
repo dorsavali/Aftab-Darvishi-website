@@ -443,7 +443,7 @@ function WorkRow({
         <span className="hidden text-center font-body text-lg leading-none font-normal tracking-[0.1px] not-italic lg:col-start-4 lg:block">
           {work.year}
         </span>
-        <span className="text-base leading-6 lg:col-start-6 lg:text-center lg:text-lg lg:leading-none lg:tracking-[0.1px]">
+        <span className="text-base leading-6 lg:col-start-6 lg:justify-self-center lg:text-center lg:text-lg lg:leading-none lg:tracking-[0.1px] lg:whitespace-nowrap">
           {categoryLabels[work.category]}
         </span>
         <span className="hidden text-right font-body text-base leading-7 font-normal tracking-[0.1px] not-italic lg:col-start-8 lg:block lg:text-lg lg:leading-none">
