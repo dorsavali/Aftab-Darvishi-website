@@ -392,6 +392,10 @@ export interface Home {
   video?: (number | null) | Media;
   videoUrl?: string | null;
   /**
+   * Choose which source the sound button controls. Home always starts muted; visitors enable sound with the button.
+   */
+  audioSource: 'separate' | 'video';
+  /**
    * Upload an audio file or select a track from Media to play on Home.
    */
   audioTrack?: (number | null) | Media;
@@ -400,7 +404,7 @@ export interface Home {
    */
   soundCloudUrl?: string | null;
   /**
-   * Optional destination for the track title. Leave blank to open the SoundCloud track or audio file.
+   * Optional destination for the track title. Leave blank to open the selected video, SoundCloud track or audio file.
    */
   trackLink?: string | null;
   /**
@@ -409,11 +413,11 @@ export interface Home {
   audioTitle?: string | null;
   audioSubtitle?: string | null;
   /**
-   * Show the music card and enable audio playback on Home.
+   * Show the sound button and optional track title on Home.
    */
   showAudioCard?: boolean | null;
   /**
-   * Try to start the track when Home opens. Visitors can use the sound button if their browser blocks autoplay.
+   * Try to start the separate track silently when Home opens. Sound stays muted until the visitor clicks the sound button.
    */
   audioAutoplay?: boolean | null;
   /**
@@ -623,7 +627,7 @@ export interface Work {
          * Optional four-digit revision year.
          */
         revisedYear?: number | null;
-        category: 'orchestra' | 'ensemble' | 'opera-dance-theatre' | 'film';
+        category: 'orchestra' | 'ensemble' | 'stage-screen';
         /**
          * Display value, for example 15′ or 6′40″.
          */
@@ -815,6 +819,7 @@ export interface Discography {
 export interface HomeSelect<T extends boolean = true> {
   video?: T;
   videoUrl?: T;
+  audioSource?: T;
   audioTrack?: T;
   soundCloudUrl?: T;
   trackLink?: T;

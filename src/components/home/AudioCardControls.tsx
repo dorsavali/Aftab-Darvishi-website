@@ -9,6 +9,7 @@ type Props = TrackDetails & {
   disabled?: boolean
   onToggle?: () => void
   playback?: Playback
+  source?: 'music' | 'video'
 }
 
 const soundIcons = {
@@ -31,14 +32,26 @@ const actionLabels: Record<Playback, string> = {
   muted: 'Unmute music',
 }
 
-export function AudioCardControls({ disabled, href, onToggle, playback, title }: Props) {
+export function AudioCardControls({
+  disabled,
+  href,
+  onToggle,
+  playback,
+  source = 'music',
+  title,
+}: Props) {
   const icon = playback === 'playing' ? soundIcons.audible : soundIcons.silent
+  const label = playback
+    ? source === 'video'
+      ? { stopped: 'Play video sound', playing: 'Mute video', muted: 'Unmute video' }[playback]
+      : actionLabels[playback]
+    : undefined
 
   return (
     <div className="flex items-center gap-2">
       {playback && (
         <button
-          aria-label={actionLabels[playback]}
+          aria-label={label}
           className="-ml-2 grid cursor-pointer place-items-center text-white disabled:cursor-default lg:-ml-5 [&:is(:hover,:active,:focus-visible)_[data-icon=default]]:opacity-0 [&:is(:hover,:active,:focus-visible)_[data-icon=hover]]:opacity-100"
           disabled={disabled}
           onClick={onToggle}

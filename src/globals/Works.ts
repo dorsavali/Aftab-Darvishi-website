@@ -6,9 +6,12 @@ const defaultScoreBody = 'Hello,\n\nI would like to request the score for [Title
 const workCategories = [
   { label: 'Orchestra', value: 'orchestra' },
   { label: 'Ensemble', value: 'ensemble' },
-  { label: 'Opera / Dance / Theatre', value: 'opera-dance-theatre' },
-  { label: 'Film', value: 'film' },
+  { label: 'Stage & Screen', value: 'stage-screen' },
 ]
+
+function normalizeWorkCategory(value: unknown) {
+  return value === 'opera-dance-theatre' || value === 'film' ? 'stage-screen' : value
+}
 
 function isValidUrl(value: string | null | undefined) {
   if (!value?.trim()) return true
@@ -215,6 +218,10 @@ export const Works: GlobalConfig = {
                       type: 'select',
                       required: true,
                       options: workCategories,
+                      hooks: {
+                        afterRead: [({ value }) => normalizeWorkCategory(value)],
+                        beforeValidate: [({ value }) => normalizeWorkCategory(value)],
+                      },
                       admin: { width: '25%' },
                     },
                     {
@@ -273,6 +280,7 @@ export const Works: GlobalConfig = {
                     },
                     {
                       name: 'performers',
+                      label: 'performer(s)',
                       type: 'textarea',
                       admin: { rows: 5, width: '50%' },
                     },

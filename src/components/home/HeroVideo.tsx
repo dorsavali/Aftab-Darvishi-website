@@ -4,8 +4,15 @@ import { useEffect, useRef } from 'react'
 
 import { createVideoDuotone } from './video-duotone'
 
-export function HeroVideo({ src }: { src: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
+export function HeroVideo({
+  src,
+  videoRef: providedVideoRef,
+}: {
+  src: string
+  videoRef?: { current: HTMLVideoElement | null }
+}) {
+  const internalVideoRef = useRef<HTMLVideoElement>(null)
+  const videoRef = providedVideoRef || internalVideoRef
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
 
@@ -130,7 +137,7 @@ export function HeroVideo({ src }: { src: string }) {
       for (const event of videoEvents) video.removeEventListener(event, refreshFrame)
       renderer?.dispose()
     }
-  }, [src])
+  }, [src, videoRef])
 
   return (
     <div

@@ -14,6 +14,7 @@ export function HomeAudio({ autoplay, src, ...track }: Props) {
   const [playback, setPlayback] = useState<Playback>('stopped')
 
   useEffect(() => {
+    if (audioRef.current) audioRef.current.muted = true
     if (autoplay) void audioRef.current?.play().catch((): void => {})
   }, [autoplay, src])
 
@@ -40,6 +41,7 @@ export function HomeAudio({ autoplay, src, ...track }: Props) {
     <>
       <audio
         aria-hidden="true"
+        muted
         onEnded={syncPlayback}
         onPause={syncPlayback}
         onPlay={syncPlayback}

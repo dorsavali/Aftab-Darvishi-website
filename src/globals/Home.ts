@@ -60,12 +60,28 @@ export const Home: GlobalConfig = {
               admin: { hidden: true },
             },
             {
+              name: 'audioSource',
+              label: 'Sound source',
+              type: 'select',
+              defaultValue: 'separate',
+              required: true,
+              options: [
+                { label: 'Separate music (upload or SoundCloud)', value: 'separate' },
+                { label: 'Video soundtrack', value: 'video' },
+              ],
+              admin: {
+                description:
+                  'Choose which source the sound button controls. Home always starts muted; visitors enable sound with the button.',
+              },
+            },
+            {
               name: 'audioTrack',
               label: 'Audio file',
               type: 'upload',
               relationTo: 'media',
               filterOptions: { mimeType: { contains: 'audio/' } },
               admin: {
+                condition: (data) => data.audioSource !== 'video',
                 description: 'Upload an audio file or select a track from Media to play on Home.',
               },
             },
@@ -74,6 +90,7 @@ export const Home: GlobalConfig = {
               label: 'SoundCloud URL',
               type: 'text',
               admin: {
+                condition: (data) => data.audioSource !== 'video',
                 description:
                   'Paste the full SoundCloud track URL to use it instead of the audio file.',
               },
@@ -90,7 +107,7 @@ export const Home: GlobalConfig = {
               type: 'text',
               admin: {
                 description:
-                  'Optional destination for the track title. Leave blank to open the SoundCloud track or audio file.',
+                  'Optional destination for the track title. Leave blank to open the selected video, SoundCloud track or audio file.',
               },
               validate: (value: string | null | undefined) =>
                 !value?.trim() || Boolean(parseTrackUrl(value)) || 'Enter a valid HTTPS link.',
@@ -108,19 +125,20 @@ export const Home: GlobalConfig = {
             },
             {
               name: 'showAudioCard',
-              label: 'Show music on Home',
+              label: 'Show sound controls on Home',
               type: 'checkbox',
               defaultValue: true,
-              admin: { description: 'Show the music card and enable audio playback on Home.' },
+              admin: { description: 'Show the sound button and optional track title on Home.' },
             },
             {
               name: 'audioAutoplay',
-              label: 'Play on entry',
+              label: 'Start separate track on entry (muted)',
               type: 'checkbox',
               defaultValue: true,
               admin: {
+                condition: (data) => data.audioSource !== 'video',
                 description:
-                  'Try to start the track when Home opens. Visitors can use the sound button if their browser blocks autoplay.',
+                  'Try to start the separate track silently when Home opens. Sound stays muted until the visitor clicks the sound button.',
               },
             },
           ],

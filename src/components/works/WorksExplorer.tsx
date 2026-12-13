@@ -3,11 +3,11 @@
 import Image from 'next/image'
 import { createPortal } from 'react-dom'
 import type { CSSProperties } from 'react'
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { DuotoneImage } from '@/components/home/DuotoneImage'
 
-export type WorkCategory = 'orchestra' | 'ensemble' | 'opera-dance-theatre' | 'film'
+export type WorkCategory = 'orchestra' | 'ensemble' | 'stage-screen'
 
 export type WorkImage = {
   alt: string
@@ -60,15 +60,13 @@ const categoryOptions: Array<{ label: string; value: 'all' | WorkCategory }> = [
   { label: 'All', value: 'all' },
   { label: 'Orchestra', value: 'orchestra' },
   { label: 'Ensemble', value: 'ensemble' },
-  { label: 'Opera/Dance/Theatre', value: 'opera-dance-theatre' },
-  { label: 'Film', value: 'film' },
+  { label: 'Stage & Screen', value: 'stage-screen' },
 ]
 
 const categoryLabels: Record<WorkCategory, string> = {
   ensemble: 'Ensemble',
-  film: 'Film',
   orchestra: 'Orchestra',
-  'opera-dance-theatre': 'Opera/Dance/Theatre',
+  'stage-screen': 'Stage & Screen',
 }
 
 function displayDate(value: string) {
@@ -284,7 +282,7 @@ function WorkPanel({
     ['Duration', work.duration],
     ['Instrumentation', work.instrumentation],
     ['Commissioner', work.commissioner],
-    ['Performers', work.performers],
+    ['performer(s)', work.performers],
     ['Premiere', work.premiereDate ? displayDate(work.premiereDate) : null],
     ['Premiere venue', work.premiereVenue],
     ['Publisher', work.publisher],
@@ -445,21 +443,8 @@ function WorkRow({
         <span className="hidden text-center font-body text-lg leading-none font-normal tracking-[0.1px] not-italic lg:col-start-4 lg:block">
           {work.year}
         </span>
-        <span
-          className={`text-base leading-6 lg:col-start-6 lg:text-center lg:text-lg lg:leading-none lg:tracking-[0.1px] ${work.category === 'opera-dance-theatre' ? 'min-w-0 lg:min-w-auto' : ''}`}
-        >
-          {work.category === 'opera-dance-theatre'
-            ? categoryLabels[work.category].split('/').map((part, index) => (
-                <Fragment key={part}>
-                  {index > 0 && (
-                    <>
-                      /<wbr className="lg:hidden" />
-                    </>
-                  )}
-                  {part}
-                </Fragment>
-              ))
-            : categoryLabels[work.category]}
+        <span className="text-base leading-6 lg:col-start-6 lg:text-center lg:text-lg lg:leading-none lg:tracking-[0.1px]">
+          {categoryLabels[work.category]}
         </span>
         <span className="hidden text-right font-body text-base leading-7 font-normal tracking-[0.1px] not-italic lg:col-start-8 lg:block lg:text-lg lg:leading-none">
           {work.duration}

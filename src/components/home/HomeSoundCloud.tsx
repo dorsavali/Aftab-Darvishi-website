@@ -25,7 +25,7 @@ type WidgetFactory = ((iframe: HTMLIFrameElement) => Widget) & {
 export function HomeSoundCloud({ autoplay, src, ...track }: Props) {
   const iframe = useRef<HTMLIFrameElement>(null)
   const widget = useRef<Widget>(null)
-  const muted = useRef(false)
+  const muted = useRef(true)
   const [apiLoaded, setApiLoaded] = useState(false)
   const [ready, setReady] = useState(false)
   const [playback, setPlayback] = useState<Playback>('stopped')
@@ -39,10 +39,13 @@ export function HomeSoundCloud({ autoplay, src, ...track }: Props) {
     widget.current = player
 
     player.bind(READY, () => {
+      muted.current = true
+      player.setVolume(0)
       setReady(true)
       player.isPaused((paused) => {
         setPlayback(paused ? 'stopped' : muted.current ? 'muted' : 'playing')
       })
+      if (autoplay) player.play()
     })
     player.bind(PLAY, () => {
       setReady(true)
@@ -59,7 +62,7 @@ export function HomeSoundCloud({ autoplay, src, ...track }: Props) {
       for (const event of [READY, PLAY, PAUSE, FINISH, ERROR]) player.unbind(event)
       widget.current = null
     }
-  }, [apiLoaded])
+  }, [apiLoaded, autoplay])
 
   function toggleSound() {
     const player = widget.current
@@ -75,7 +78,7 @@ export function HomeSoundCloud({ autoplay, src, ...track }: Props) {
   const playerUrl = new URL('https://w.soundcloud.com/player/')
   playerUrl.search = new URLSearchParams({
     url: src,
-    auto_play: String(autoplay),
+    auto_play: 'false',
     color: '#A466E1',
     show_artwork: 'false',
   }).toString()

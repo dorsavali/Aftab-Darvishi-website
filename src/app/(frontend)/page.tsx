@@ -6,6 +6,7 @@ import { HomeAudio } from '@/components/home/HomeAudio'
 import { HomeCards } from '@/components/home/HomeCards'
 import { HomeHeader } from '@/components/home/HomeHeader'
 import { HomeSoundCloud } from '@/components/home/HomeSoundCloud'
+import { HomeVideoAudio } from '@/components/home/HomeVideoAudio'
 import { ScrollCue } from '@/components/home/ScrollCue'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { isDirectAudioUrl, isSoundCloudTrack, parseTrackUrl } from '@/lib/track-url'
@@ -28,6 +29,7 @@ export default async function HomePage() {
     select: {
       video: true,
       audioTrack: true,
+      audioSource: true,
       soundCloudUrl: true,
       trackLink: true,
       audioTitle: true,
@@ -37,6 +39,7 @@ export default async function HomePage() {
     },
   })
   const { video, audioTrack } = home
+  const videoSound = home.audioSource === 'video'
   const uploadedVideoUrl = typeof video === 'object' ? video?.url : undefined
   const videoUrl =
     process.env.NODE_ENV === 'development' && typeof video === 'object' && video?.filename
@@ -66,8 +69,19 @@ export default async function HomePage() {
           className="sticky top-0 isolate h-dvh overflow-hidden bg-black text-white"
           data-home-hero
         >
-          {videoUrl && <HeroVideo src={videoUrl} />}
-          {home.showAudioCard !== false && href && (
+          {videoUrl &&
+            (videoSound ? (
+              <HomeVideoAudio
+                href={trackLink?.href || videoUrl}
+                key={videoUrl}
+                showControls={home.showAudioCard !== false}
+                src={videoUrl}
+                title={track.title}
+              />
+            ) : (
+              <HeroVideo src={videoUrl} />
+            ))}
+          {!videoSound && home.showAudioCard !== false && href && (
             <div className="absolute inset-x-0 bottom-[13%] px-page-mobile lg:bottom-[17%] lg:px-page-desktop">
               {soundCloud ? (
                 <HomeSoundCloud
