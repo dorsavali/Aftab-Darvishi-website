@@ -46,8 +46,8 @@ export const Discography: GlobalConfig = {
           type: 'select',
           required: true,
           options: [
-            { label: 'Solo', value: 'solo' },
-            { label: 'Collaborative', value: 'collaborative' },
+            { label: 'Featured', value: 'solo' },
+            { label: 'Contribution', value: 'collaborative' },
           ],
         },
         {

@@ -23,8 +23,8 @@ export type AlbumItem = {
 type Category = 'all' | AlbumItem['category']
 const categories: { label: string; value: Category }[] = [
   { label: 'All', value: 'all' },
-  { label: 'Solo', value: 'solo' },
-  { label: 'Collaborative', value: 'collaborative' },
+  { label: 'Featured', value: 'solo' },
+  { label: 'Contribution', value: 'collaborative' },
 ]
 
 export function DiscographyExplorer({ albums }: { albums: AlbumItem[] }) {

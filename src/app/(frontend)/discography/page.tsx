@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/page-metadata'
 
 export const metadata = pageMetadata(
   'Discography',
-  'Discover albums and recordings featuring the music of Aftab Darvishi, with solo and collaborative releases, listening links and purchase information.',
+  'Discover albums and recordings featuring the music of Aftab Darvishi, with featured releases, contributions, listening links and purchase information.',
   '/discography',
 )
 

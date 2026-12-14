@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import type { ReactNode } from 'react'
 
+import { CursorTrail } from '@/components/layout/CursorTrail'
 import { inclusiveSans, literata } from '@/styles/fonts'
 import '@/styles/globals.css'
 
@@ -21,7 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${inclusiveSans.variable} ${literata.variable}`}>
-      <body className="type-body bg-white text-black">{children}</body>
+      <body className="type-body bg-white text-black">
+        {children}
+        <CursorTrail />
+      </body>
     </html>
   )
 }
