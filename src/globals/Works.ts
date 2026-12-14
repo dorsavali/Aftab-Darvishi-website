@@ -280,7 +280,7 @@ export const Works: GlobalConfig = {
                     },
                     {
                       name: 'performers',
-                      label: 'performer(s)',
+                      label: 'Performer(s)',
                       type: 'textarea',
                       admin: { rows: 5, width: '50%' },
                     },

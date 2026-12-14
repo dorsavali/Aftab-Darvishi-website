@@ -282,7 +282,7 @@ function WorkPanel({
     ['Duration', work.duration],
     ['Instrumentation', work.instrumentation],
     ['Commissioner', work.commissioner],
-    ['performer(s)', work.performers],
+    ['Performer(s)', work.performers],
     ['Premiere', work.premiereDate ? displayDate(work.premiereDate) : null],
     ['Premiere venue', work.premiereVenue],
     ['Publisher', work.publisher],

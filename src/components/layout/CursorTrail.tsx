@@ -9,7 +9,7 @@ type Position = { x: number; y: number }
 const lifetime = 420
 const maximumLength = 170
 const leadDistance = 14
-const triggerSpeed = 0.45
+const triggerSpeed = 5
 const steps = 28
 
 export function CursorTrail() {
@@ -130,7 +130,7 @@ export function CursorTrail() {
       right.reverse()
       // One closed ribbon: pointed ends, a wider middle and no separate stamps.
       path!.setAttribute('d', `M${coordinates(left[0])}${edge(left)}${edge(right)}Z`)
-      path!.style.opacity = String(fade)
+      path!.style.opacity = String(fade * 0.5)
       frame = requestAnimationFrame(animate)
     }
 
@@ -187,7 +187,7 @@ export function CursorTrail() {
       data-cursor-trail
       ref={svgRef}
     >
-      <path d="" fill="#000000" ref={pathRef} style={{ opacity: 0 }} />
+      <path d="" fill="var(--color-light-accent)" ref={pathRef} style={{ opacity: 0 }} />
     </svg>
   )
 }
