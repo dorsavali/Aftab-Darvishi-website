@@ -9,7 +9,7 @@ type Position = { x: number; y: number }
 const lifetime = 420
 const maximumLength = 170
 const leadDistance = 14
-const triggerSpeed = 5
+const triggerSpeed = 9
 const steps = 28
 
 export function CursorTrail() {
