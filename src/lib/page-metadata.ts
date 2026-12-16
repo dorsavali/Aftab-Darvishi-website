@@ -6,6 +6,7 @@ export function pageMetadata(title: string, description: string, path: string): 
   return {
     title: { absolute: fullTitle },
     description,
+    robots: { index: path === '/', follow: true },
     alternates: { canonical: path },
     openGraph: {
       type: 'website',
