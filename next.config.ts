@@ -2,6 +2,14 @@ import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  redirects: async () => [
+    { source: '/about-contact', destination: '/about', permanent: true },
+    { source: '/works-type/instrumental', destination: '/works', permanent: true },
+    { source: '/works-type/vocal', destination: '/works', permanent: true },
+    { source: '/work/:slug', destination: '/works', permanent: true },
+    { source: '/news/:slug', destination: '/news', permanent: true },
+    { source: '/press/:path*', destination: '/news', permanent: true },
+  ],
   images: {
     localPatterns: [
       {

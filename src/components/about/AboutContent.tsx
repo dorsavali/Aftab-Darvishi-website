@@ -4,6 +4,7 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { TabletCardColumns } from '@/components/layout/TabletCardColumns'
 
 export type AboutPortrait = {
   alt: string
@@ -442,7 +443,7 @@ export function AboutContent({
                 {interviewsHeading}
               </h2>
             )}
-            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-4">
+            <TabletCardColumns className="grid grid-cols-1 items-start gap-6 lg:grid-cols-4">
               {interviews.map((interview) => (
                 <InterviewCard
                   interview={interview}
@@ -457,7 +458,7 @@ export function AboutContent({
                   }
                 />
               ))}
-            </div>
+            </TabletCardColumns>
           </section>
         </Reveal>
       )}

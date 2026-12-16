@@ -19,6 +19,7 @@ import * as migration_20261208_170000_contact_custom_card from './20261208_17000
 import * as migration_20261210_080000_work_program_note from './20261210_080000_work_program_note'
 import * as migration_20261212_150000_news_press_link from './20261212_150000_news_press_link'
 import * as migration_20261213_100000_home_audio_source from './20261213_100000_home_audio_source'
+import * as migration_20261216_150000_home_tablet_column from './20261216_150000_home_tablet_column'
 
 export const migrations = [
   {
@@ -125,5 +126,10 @@ export const migrations = [
     up: migration_20261213_100000_home_audio_source.up,
     down: migration_20261213_100000_home_audio_source.down,
     name: '20261213_100000_home_audio_source',
+  },
+  {
+    up: migration_20261216_150000_home_tablet_column.up,
+    down: migration_20261216_150000_home_tablet_column.down,
+    name: '20261216_150000_home_tablet_column',
   },
 ]

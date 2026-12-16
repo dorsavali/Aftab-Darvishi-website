@@ -86,15 +86,43 @@ export function HomeCards({ cards }: { cards: HomeCard[] }) {
     .slice(0, 8)
   if (!visibleCards.length) return null
   const columns = splitIntoColumns(visibleCards)
+  const tabletColumns: HomeCard[][] = [[], []]
+  visibleCards.forEach((card, index) => {
+    const column = card.tabletColumn === 'left' ? 0 : card.tabletColumn === 'right' ? 1 : index % 2
+    tabletColumns[column].push(card)
+  })
+  const lastLeftCard = tabletColumns[0].at(-1)
+  const lastLeftImage = typeof lastLeftCard?.image === 'object' ? lastLeftCard.image : null
+  if (
+    lastLeftCard &&
+    !lastLeftImage?.url &&
+    (!lastLeftCard.tabletColumn || lastLeftCard.tabletColumn === 'auto')
+  ) {
+    tabletColumns[0].pop()
+    tabletColumns[1].push(lastLeftCard)
+  }
 
   return (
     <section
       className="relative z-10 min-h-dvh bg-white px-page-mobile pt-36 pb-16 text-primary-accent lg:px-page-desktop lg:pt-40 lg:pb-24"
       data-home-cards-panel
     >
-      <div className="flex flex-col gap-6 lg:hidden">
+      <div className="flex flex-col gap-6 md:hidden">
         {visibleCards.map((card, index) => (
           <Card card={card} key={card.id || `${card.adminLabel || 'card'}-${index}`} />
+        ))}
+      </div>
+
+      <div className="hidden grid-cols-2 items-start gap-6 md:grid lg:hidden">
+        {tabletColumns.map((column, columnIndex) => (
+          <div className="flex min-w-0 flex-col gap-6" key={columnIndex}>
+            {column.map((card, index) => (
+              <Card
+                card={card}
+                key={card.id || `${card.adminLabel || `tablet-${columnIndex}`}-${index}`}
+              />
+            ))}
+          </div>
         ))}
       </div>
 

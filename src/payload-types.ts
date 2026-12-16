@@ -441,6 +441,10 @@ export interface Home {
           newTab?: boolean | null;
         };
         /**
+         * Choose a column for tablet screens only. Cards keep their relative order within each column. Mobile and desktop are unchanged.
+         */
+        tabletColumn?: ('auto' | 'left' | 'right') | null;
+        /**
          * Mobile follows the drag-and-drop order above. Every desktop column accepts a maximum of two cards.
          */
         desktopColumn?: ('1' | '2' | '3' | '4') | null;
@@ -841,6 +845,7 @@ export interface HomeSelect<T extends boolean = true> {
               url?: T;
               newTab?: T;
             };
+        tabletColumn?: T;
         desktopColumn?: T;
         id?: T;
       };

@@ -223,6 +223,21 @@ export const Home: GlobalConfig = {
                   ],
                 },
                 {
+                  name: 'tabletColumn',
+                  label: 'Tablet column',
+                  type: 'select',
+                  defaultValue: 'auto',
+                  options: [
+                    { label: 'Automatic', value: 'auto' },
+                    { label: 'Left', value: 'left' },
+                    { label: 'Right', value: 'right' },
+                  ],
+                  admin: {
+                    description:
+                      'Choose a column for tablet screens only. Cards keep their relative order within each column. Mobile and desktop are unchanged.',
+                  },
+                },
+                {
                   name: 'desktopColumn',
                   label: 'Desktop column',
                   type: 'select',

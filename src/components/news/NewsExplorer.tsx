@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
 import { DuotoneImage } from '@/components/home/DuotoneImage'
+import { TabletCardColumns } from '@/components/layout/TabletCardColumns'
 import type { ContactPhoto } from '@/components/contact/ContactCollage'
 import styles from './news.module.css'
 
@@ -308,7 +309,7 @@ export function NewsExplorer({
                 <div className={styles.mobileDetailSpacing}>{detailContent()}</div>
               </div>
             </section>
-            <div className={styles.cards}>
+            <TabletCardColumns className={styles.cards}>
               {press.map((item) => (
                 <button
                   type="button"
@@ -324,7 +325,7 @@ export function NewsExplorer({
                   </span>
                 </button>
               ))}
-            </div>
+            </TabletCardColumns>
           </section>
         )}
       </div>
